@@ -1,0 +1,236 @@
+
+/* Base styles */
+
+:root {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  color: white;
+}
+
+* {
+  box-sizing: border-box;
+  max-inline-size: 60ch;
+}
+
+html,
+body,
+div,
+header,
+nav,
+main,
+section,
+footer {
+  max-inline-size: none;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: white;
+}
+
+/* Structural */
+/* Credit: Heydon Pickering & Andy Bell, https://every-layout.dev/ */
+
+.stack {
+  --space: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.stack > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.stack > * + * {
+  margin-top: var(--space, 1.5rem);
+}
+
+
+.box {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 2rem;
+  padding: 2rem;
+}
+
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space, 1rem);
+}
+
+
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  --threshold: 60ch;
+}
+
+.switcher > * {
+  flex-grow: 1;
+  flex-basis: calc((var(--threshold) - 100%) * 999);
+}
+
+
+.center {
+  box-sizing: content-box;
+  max-inline-size: 60ch;
+  margin-inline: auto;
+  padding-inline: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+.cover {
+  display: flex;
+  flex-direction: column;
+}
+
+.cover > * {
+  margin-block: 1rem;
+}
+
+.cover > hgroup {
+  margin-block: auto;
+}
+
+.cover > :first-child:not(hgroup) {
+  margin-block-start: 0;
+}
+
+.cover > :last-child:not(hgroup) {
+  margin-block-end: 0;
+}
+
+/* Utility */
+
+.button {
+  display: inline-block;
+  padding-block: 1rem;
+  padding-inline: 2rem;
+  border-radius: 2rem;
+  border: 0px;
+  background-color: #aa22ff;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  transition: all 200ms;
+}
+
+.button:hover {
+  background-color: #bb55ff;
+  transform: translate(0, -0.1rem) scale(1.02, 1.02);
+}
+
+h1 {
+  font-family: "Outfit", sans-serif;
+  font-weight: 200;
+}
+
+h2, h3, h4, h5, h6 {
+  font-weight: 500;
+}
+
+/* Page */
+
+.main {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.main > * {
+  background: #190037;
+  padding-inline: 1rem;
+}
+
+/* Header */
+
+.page-header {
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 2rem;
+}
+
+.page-nav {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.page-nav > a {
+  text-decoration: none;
+}
+
+/*
+.logo-header {
+}
+*/
+
+/* Form */
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-container > form {
+  margin: auto;
+}
+
+form > h1 {
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+input {
+  font-size: 1rem;
+  font-family: "Montserrat", sans-serif;
+  padding: 0.7rem;
+  border-radius: 1rem;
+}
+
+/* Hero */
+
+.hero {
+  min-block-size: 100vh;
+  background-color: #190037;
+  background: radial-gradient(at 10% 20%, #480079 20%, #190037 70%);
+  color: white;
+  padding-top: 1rem;
+}
+
+.hero-heading {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  margin-inline: auto;
+  --space: 2rem;
+  max-width: 100%;
+}
+
+.logo-hero {
+  object-fit: contain;
+  width: max(20vw, 100px);
+}
+
+.hero-heading h1 {
+  font-size: max(2.5rem, 6vw);
+}
+
+.hero-heading .subheading {
+  font-size: max(0.7rem, 1.4vw);
+  color: lightgrey;
+  padding-bottom: 1rem;
+}

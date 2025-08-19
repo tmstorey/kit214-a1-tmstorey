@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512">
+  <defs>
+    <path id="a" d="M175.362 217.789h193.747v325.269H175.362z"/>
+  </defs>
+  <path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="12" d="M208.865 62.822v90.133h-92.644v296.223h279.558V62.822H208.865z"/>
+  <path fill="none" stroke="#fff" stroke-width="12" d="m114.398 151.25 92.754-90.222"/>
+  <text xml:space="preserve" font-family="Impact" font-stretch="condensed" font-size="266.667" style="white-space:pre;shape-inside:url(#a)" transform="translate(23.294 -98.995)" x="175.363" y="484.745" fill="#fff">1</text>
+</svg>
