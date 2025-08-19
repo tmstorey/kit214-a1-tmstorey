@@ -271,7 +271,7 @@ input {
   margin: 0;
   margin-top: -1px;
   color: rgba(255, 255, 255, 0.25);
-  transition: background-color 500ms, color 800ms;
+  transition: background-color 1s, color 1s;
 }
 
 .tab.active {
@@ -293,10 +293,19 @@ input {
   margin-block: auto;
   align-items: flex-start;
   padding: 1rem;
+  opacity: 0;
+  transition: opacity 1s ease, display 1s ease allow-discrete;
 }
 
 .tab-content.active {
   display: inherit;
+  opacity: 1;
+}
+
+@starting-style {
+  .tab-content.active {
+    opacity: 0;
+  }
 }
 
 .tab-content ul {
