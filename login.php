@@ -1,6 +1,8 @@
 <?php
 session_start();
 
+$error = "";
+
 if ( ! empty( $_POST ) ) {
   if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) ) {
     $con = new mysqli("localhost", $_ENV["DB_USER"], $_ENV["DB_PASSWORD"], $_ENV["DATABASE"]);
@@ -13,6 +15,8 @@ if ( ! empty( $_POST ) ) {
     if ( password_verify( $_POST['password'], $user->password ) ) {
       $_SESSION['user_id'] = $user->id;
       header("Location: index.html");
+    } else {
+      $error = '<div class="stack box error"><p>Incorrect username or password</p></div>';
     }
   }
 }
@@ -44,6 +48,7 @@ if ( ! empty( $_POST ) ) {
          <h1>Login</h1>
           <input type="text" name="username" placeholder="Username" required>
           <input type="password" name="password" placeholder="Password" required>
+          <?php echo $error ?>
           <input type="submit" value="Login" class="button">
         </form>
       </div>
