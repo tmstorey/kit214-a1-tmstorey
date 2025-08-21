@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-$error = "";
+$error = false;
 
 if ( ! empty( $_POST ) ) {
   if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) ) {
@@ -10,13 +10,17 @@ if ( ! empty( $_POST ) ) {
     $stmt->bind_param('s', $_POST['username']);
     $stmt->execute();
     $result = $stmt->get_result();
-    $user = $result->fetch_object();
-    
-    if ( password_verify( $_POST['password'], $user->password ) ) {
-      $_SESSION['user_id'] = $user->id;
-      header("Location: index.html");
+    if ($result) {
+      $user = $result->fetch_object();
+      
+      if ( password_verify( $_POST['password'], $user->password ) ) {
+        $_SESSION['user_id'] = $user->id;
+        header("Location: index.html");
+      } else {
+        $error = true;
+      }
     } else {
-      $error = '<div class="stack box error"><p>Incorrect username or password</p></div>';
+      $error = true;
     }
   }
 }
@@ -48,7 +52,11 @@ if ( ! empty( $_POST ) ) {
          <h1>Login</h1>
           <input type="text" name="username" placeholder="Username" required>
           <input type="password" name="password" placeholder="Password" required>
-          <?php echo $error ?>
+          <?php
+            if ($error) {
+              echo '<div class="stack box error"><p>Incorrect username or password</p></div>';
+            }
+          ?>
           <input type="submit" value="Login" class="button">
         </form>
       </div>
