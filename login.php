@@ -5,7 +5,7 @@ $error = false;
 
 if ( ! empty( $_POST ) ) {
   if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) ) {
-    $con = new mysqli("localhost", $_ENV["DB_USER"], $_ENV["DB_PASSWORD"], $_ENV["DATABASE"]);
+    $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
     $stmt = $con->prepare("SELECT * FROM users WHERE username = ?");
     $stmt->bind_param('s', $_POST['username']);
     $stmt->execute();
@@ -13,7 +13,7 @@ if ( ! empty( $_POST ) ) {
     if ($result) {
       $user = $result->fetch_object();
       
-      if ( password_verify( $_POST['password'], $user->password ) ) {
+      if ( $user && password_verify( $_POST['password'], $user->password ) ) {
         $_SESSION['user_id'] = $user->id;
         header("Location: index.html");
       } else {
