@@ -15,7 +15,7 @@ if ( ! empty( $_POST ) ) {
       
       if ( $user && password_verify( $_POST['password'], $user->password ) ) {
         $_SESSION['user_id'] = $user->id;
-        header("Location: index.html");
+        header("Location: home.php");
       } else {
         $error = true;
       }

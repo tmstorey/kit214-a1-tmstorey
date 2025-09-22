@@ -1,16 +1,19 @@
 <?php
-$error = false;
+require 'crypto.php';
+
+$error = null;  // I miss you Option<T>
 if ( ! empty( $_POST ) ) {
   if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) && isset( $_POST['movie'] ) && isset( $_POST['ip'] ) ) {
     $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+    $movie = encrypt($_POST['movie']);
     $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
     $stmt = $con->prepare("INSERT INTO users (username, password, movie, ip) VALUES (?, ?, ?, ?)");
-    $stmt->bind_param('ssss', $_POST['username'], $password, $_POST['movie'], $_POST['ip']);
+    $stmt->bind_param('ssss', $_POST['username'], $password, $movie, $_POST['ip']);
     $stmt->execute();
-    //header("Location: index.html");
+    header("Location: tfa.php");
   }
   else {
-    $error = true;
+    $error = "Error registering.";
   }
 }
 ?>
@@ -38,11 +41,16 @@ if ( ! empty( $_POST ) ) {
           </nav>
         </header>
         <form action="" method="post" class="stack box">
-         <h1>Register</h1>
+          <h1>Register</h1>
           <input type="text" name="username" placeholder="Username" required>
           <input type="password" name="password" placeholder="Password" required>
           <input type="text" name="movie" placeholder="Favourite movie" required>
           <input type="text" name="ip" placeholder="IP address" required>
+          <?php
+            if ($error !== null) {
+              echo '<div class="stack box error"><p>' . $error . '</p></div>';
+            }
+          ?>
           <input type="submit" value="Register" class="button">
         </form>
       </div>
