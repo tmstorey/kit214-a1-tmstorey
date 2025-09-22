@@ -49,7 +49,7 @@ if ( ! empty( $_POST ) ) {
           </nav>
         </header>
         <form action="" method="post" class="stack box">
-         <h1>Login</h1>
+          <h1>Login</h1>
           <input type="text" name="username" placeholder="Username" required>
           <input type="password" name="password" placeholder="Password" required>
           <?php

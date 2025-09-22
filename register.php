@@ -1,12 +1,16 @@
 <?php
+$error = false;
 if ( ! empty( $_POST ) ) {
-  if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) && isset( $_POST['address'] ) ) {
+  if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) && isset( $_POST['movie'] ) && isset( $_POST['ip'] ) ) {
     $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-    $con = new mysqli("localhost", $_ENV["DB_USER"], $_ENV["DB_PASSWORD"], $_ENV["DATABASE"]);
-    $stmt = $con->prepare("INSERT INTO users (username, password, ip) VALUES (?, ?, ?)");
-    $stmt->bind_param('sss', $_POST['username'], $password, $_POST['ip']);
+    $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
+    $stmt = $con->prepare("INSERT INTO users (username, password, movie, ip) VALUES (?, ?, ?, ?)");
+    $stmt->bind_param('ssss', $_POST['username'], $password, $_POST['movie'], $_POST['ip']);
     $stmt->execute();
-    header("Location: index.html");
+    //header("Location: index.html");
+  }
+  else {
+    $error = true;
   }
 }
 ?>
