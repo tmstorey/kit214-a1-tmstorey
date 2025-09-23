@@ -20,6 +20,7 @@ header,
 nav,
 main,
 section,
+hgroup,
 footer {
   max-inline-size: none;
 }
@@ -30,6 +31,10 @@ body {
 
 a {
   color: white;
+}
+
+img {
+  max-width: 100%;
 }
 
 /* Structural */
@@ -165,7 +170,7 @@ h2, h3, h4, h5, h6 {
 }
 
 .whitespace {
-  padding-block: 10vh;
+  padding-block: 15vh;
 }
 
 /* Page */
@@ -178,7 +183,7 @@ h2, h3, h4, h5, h6 {
 
 .main > * {
   background: #190037;
-  padding-inline: 1rem;
+  padding-inline: 2rem;
 }
 
 /* Header */
@@ -333,6 +338,107 @@ input.qr {
 
 .tab-content ul {
   list-style-type: "✔ ";
+}
+
+/* Vine */
+
+.vine {
+  --space: 0rem;
+  gap: 0;
+  max-inline-size: 120ch;
+  padding-inline: 0;
+  --line-width: 3px;
+}
+
+.vine > * {
+  flex: 1 1;
+  gap: 0;
+  overflow: hidden;
+  margin-inline: -2rem;
+  --threshold: 80ch;
+}
+
+.vine > :nth-child(even) {
+  direction: rtl;
+  text-align: right;
+}
+
+.vine > * > :first-child {
+  margin-inline-start: var(--line-width);
+}
+
+.vine > * > :last-child {
+  margin-inline-start: calc(-1 * var(--line-width));
+  border-inline-start: var(--line-width) solid rgba(200, 150, 200, 0.4);
+  background: radial-gradient(at 10% 50%, rgba(200, 100, 200, 0.15) 0%, rgba(200, 100, 200, 0) 60%);
+}
+
+.vine > :nth-child(even) > :last-child {
+  background: radial-gradient(at 90% 50%, rgba(200, 100, 200, 0.15) 0%, rgba(200, 100, 200, 0) 60%);
+}
+
+.vine > * > * {
+  inline-size: 50%;
+  padding-block: 2rem;
+  padding-inline: 4rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.vine > * > * > :first-child {
+  margin-block-start: auto;
+}
+
+.vine > * > * > :last-child {
+  margin-block-end: auto;
+}
+
+.vine p {
+  direction: ltr;
+  font-size: 1.2rem;
+}
+
+.vine img {
+}
+
+/* Parallax */
+
+.parallax {
+  padding-inline: 0;
+  background: rgba(25, 0, 55, 0.4);
+  perspective: 1px;
+  height: 120vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.parallax::-webkit-scrollbar {
+  display: none;
+}
+
+.parallax > :not(img) {
+  transform: translateZ(-9px) scale(10);
+  height: 100%;
+}
+
+.parallax > img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  transform: translateZ(-2px) scale(3);
+}
+
+.parallax h2 {
+  font-size: 5rem;
+  font-weight: 200;
+  text-transform: uppercase;
+  letter-spacing: 3.5rem;
+  text-align: center;
+  max-inline-size: 90vw;
+  inline-size: 100%;
 }
 
 /* Misc */
