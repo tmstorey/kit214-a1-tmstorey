@@ -1,5 +1,6 @@
 <?php
 require 'crypto.php';
+require 'util.php';
 
 $error = null;  // I miss you Option<T>
 if ( ! empty( $_POST ) ) {
@@ -35,10 +36,7 @@ if ( ! empty( $_POST ) ) {
       <div class="hero form-container">
         <header class="cluster page-header">
           <a href="index.html"><img src="assets/logo.svg" class="logo-header" height="60"></a>
-          <nav class="cluster page-nav">
-            <a href="login.php">Login</a>
-            <a href="register.php">Register</a>
-          </nav>
+          <?php page_header(); ?>
         </header>
         <form action="" method="post" class="stack box">
           <h1>Register</h1>

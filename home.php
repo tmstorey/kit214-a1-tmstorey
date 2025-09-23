@@ -5,6 +5,7 @@ error_reporting(E_ALL);
 
 session_start();
 require 'crypto.php';
+require 'util.php';
 
 if ( isset($_SESSION['user_id']) ) {
   $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
@@ -36,17 +37,14 @@ if ( isset($_SESSION['user_id']) ) {
   </head>
   <body>
     <div class="main">
-      <div class="hero form-container">
+      <div class="hero home">
         <header class="cluster page-header">
           <a href="index.html"><img src="assets/logo.svg" class="logo-header" height="60"></a>
-          <nav class="cluster page-nav">
-            <a href="login.php">Login</a>
-            <a href="register.php">Register</a>
-          </nav>
+          <?php page_header($user); ?>
         </header>
         <div class="stack box">
           <h1>Home</h1>
-          <p>Favourite movie: <?php echo decrypt($user->movie); ?>
+          <p>Favourite movie: <?php display(decrypt($user->movie)); ?>
         </div>
       </div>
     </div>

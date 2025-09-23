@@ -3,6 +3,7 @@ ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 
+require 'util.php';
 require __DIR__ . '/vendor/autoload.php';
 
 $tfa = new RobThree\Auth\TwoFactorAuth(
@@ -37,10 +38,7 @@ $secret = $tfa->createSecret();
       <div class="hero form-container">
         <header class="cluster page-header">
           <a href="index.html"><img src="assets/logo.svg" class="logo-header" height="60"></a>
-          <nav class="cluster page-nav">
-            <a href="login.php">Login</a>
-            <a href="register.php">Register</a>
-          </nav>
+          <?php page_header(); ?>
         </header>
         <form action="" method="post" class="stack box">
           <h1>Enable 2FA</h1>
