@@ -13,6 +13,10 @@
   max-inline-size: 60ch;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body,
 div,
@@ -27,6 +31,7 @@ footer {
 
 body {
   margin: 0;
+  background: #0f0020;
 }
 
 a {
@@ -148,7 +153,19 @@ h1 {
   font-weight: 200;
 }
 
-h2, h3, h4, h5, h6 {
+h2 {
+  font-weight: 600;
+  font-size: 3rem;
+  letter-spacing: 0.15rem;
+  margin-block-start: 0;
+  margin-block-end: 5rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h3, h4, h5, h6 {
   font-weight: 500;
 }
 
@@ -170,7 +187,13 @@ h2, h3, h4, h5, h6 {
 }
 
 .whitespace {
-  padding-block: 15vh;
+  padding-block-start: 15vh;
+  padding-block-end: 25vh;
+}
+
+.fullscreen {
+  min-block-size: 100vh;
+  margin-block: auto;
 }
 
 /* Page */
@@ -182,7 +205,7 @@ h2, h3, h4, h5, h6 {
 }
 
 .main > * {
-  background: #190037;
+  background: #0f0020;
   padding-inline: 2rem;
 }
 
@@ -220,6 +243,7 @@ h2, h3, h4, h5, h6 {
 }
 
 form > h1 {
+  font-family: "Montserrat", sans-serif;
   font-size: 2.5rem;
   text-align: center;
 }
@@ -246,8 +270,8 @@ input.qr {
 
 .hero {
   min-block-size: 100vh;
-  background-color: #190037;
-  background: radial-gradient(at 10% 20%, #480079 20%, #190037 70%);
+  background-color: #0f0020;
+  background: radial-gradient(at 10% 20%, #480079 20%, #0f0020 70%);
   color: white;
   padding-top: 1rem;
 }
@@ -274,6 +298,14 @@ input.qr {
   font-size: max(0.7rem, 1.4vw);
   color: lightgrey;
   padding-bottom: 1rem;
+}
+
+.down-arrow a {
+  margin-block-start: -3rem;
+  padding-block-end: 3rem;
+  text-decoration: none;
+  font-size: 1.5rem;
+  transform: scale(2, 1);
 }
 
 /* Tabs */
@@ -303,14 +335,15 @@ input.qr {
 }
 
 .tab.active {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 180, 255, 0.08);
   border-bottom-color: transparent;
   color: rgba(255, 255, 255, 1.0);
 }
 
 .tab-contents {
-  background-color: rgba(255, 255, 255, 0.08);
-  min-height: 35vh;
+  background-color: rgba(255, 180, 255, 0.08);
+  height: 35vh;
+  min-height: 30cap;
   display: flex;
   flex-direction: column;
 }
@@ -322,7 +355,7 @@ input.qr {
   align-items: flex-start;
   padding: 1rem;
   opacity: 0;
-  transition: opacity 1s ease, display 1s ease allow-discrete;
+  transition: opacity 1s ease, display 1s ease;
 }
 
 .tab-content.active {
@@ -347,7 +380,7 @@ input.qr {
   gap: 0;
   max-inline-size: 120ch;
   padding-inline: 0;
-  --line-width: 3px;
+  --line-width: 2px;
 }
 
 .vine > * {
@@ -370,11 +403,6 @@ input.qr {
 .vine > * > :last-child {
   margin-inline-start: calc(-1 * var(--line-width));
   border-inline-start: var(--line-width) solid rgba(200, 150, 200, 0.4);
-  background: radial-gradient(at 10% 50%, rgba(200, 100, 200, 0.15) 0%, rgba(200, 100, 200, 0) 60%);
-}
-
-.vine > :nth-child(even) > :last-child {
-  background: radial-gradient(at 90% 50%, rgba(200, 100, 200, 0.15) 0%, rgba(200, 100, 200, 0) 60%);
 }
 
 .vine > * > * {
@@ -399,46 +427,46 @@ input.qr {
 }
 
 .vine img {
+  border-radius: 1rem;
 }
 
 /* Parallax */
 
 .parallax {
-  padding-inline: 0;
-  background: rgba(25, 0, 55, 0.4);
-  perspective: 1px;
-  height: 120vh;
-  overflow-x: hidden;
-  overflow-y: auto;
+  background-image: linear-gradient(to top, rgba(25, 0, 55, 0.6),rgba(25, 0, 55, 0.6)), url("assets/woman-laptop.jpg");
+  background-size: auto 140vh;
+  animation: parallax linear;
+  animation-timeline: view();
+  height: 90vh;
 }
 
-.parallax::-webkit-scrollbar {
-  display: none;
+.background2 {
+  background-image: linear-gradient(to top, rgba(25, 0, 55, 0.6),rgba(25, 0, 55, 0.6)), url("assets/group.jpg");
 }
 
-.parallax > :not(img) {
-  transform: translateZ(-9px) scale(10);
+.background3 {
+  background-image: linear-gradient(to top, rgba(25, 0, 55, 0.6),rgba(25, 0, 55, 0.6)), url("assets/development.jpg");
+}
+
+.parallax > .cover {
   height: 100%;
-}
-
-.parallax > img {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: -1;
-  transform: translateZ(-2px) scale(3);
 }
 
 .parallax h2 {
   font-size: 5rem;
   font-weight: 200;
   text-transform: uppercase;
-  letter-spacing: 3.5rem;
+  letter-spacing: 1.5rem;
   text-align: center;
-  max-inline-size: 90vw;
-  inline-size: 100%;
+}
+
+@keyframes parallax {
+  from {
+    background-position: bottom 0vh center;
+  }
+  to {
+    background-position: bottom -30vh center;
+  }
 }
 
 /* Misc */
@@ -450,5 +478,9 @@ input.qr {
     animation-duration: 0.001s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001s !important;
+  }
+
+  .parallax {
+    animation: none !important;
   }
 }
