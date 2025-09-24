@@ -5,9 +5,17 @@ error_reporting(E_ALL);
 session_start();
 
 require 'util.php';
+require 'crypto.php';
 require __DIR__ . '/vendor/autoload.php';
 
+$error = null;
 $user = logged_in_user();
+if( $user == null ) {
+  header("Location: login.php");
+}
+if( $user->tfa != null ) {
+  //header("Location: home.php");
+}
 
 $tfa = new RobThree\Auth\TwoFactorAuth(
   $issuer = "AssignmentONE",
@@ -21,7 +29,23 @@ $tfa = new RobThree\Auth\TwoFactorAuth(
     $format = 'svg'
   )
 );
-$secret = $tfa->createSecret();
+
+if ( ! empty( $_POST ) && isset( $_POST['secret'] ) && isset( $_POST['tfa'] ) ) {
+  $timeslice = 0;
+  $secret = $_POST['secret'];
+  $result = $tfa->verifyCode($secret, $_POST['tfa'], $discrepancy = 1, $time = null, $timeslice);
+  if ($result == true) {
+    $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
+    $insert_stmt = $con->prepare("UPDATE users SET tfa = ?, timeslice = ? WHERE id = ?");
+    $insert_stmt->bind_param('sii', encrypt($secret), $timeslice, $user->id);
+    $insert_stmt->execute();
+    header("Location: recovery.php");
+  } else {
+    $error = "Incorrect code.";
+  }
+} else {
+  $secret = $tfa->createSecret();
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -44,9 +68,14 @@ $secret = $tfa->createSecret();
           <?php page_header($user); ?>
         </header>
         <form action="" method="post" class="stack box">
+          <?php
+            if ($error !== null) {
+              echo '<div class="stack box error"><p>' . $error . '</p></div>';
+            }
+          ?>
           <h1>Enable 2FA</h1>
           <p>Scan the QR code and enter the 6-digit code in the box below.</p>
-          <img src="<?php echo $tfa->getQRCodeImageAsDataUri('username goes here', $secret);?>" class="qr">
+          <img src="<?php echo $tfa->getQRCodeImageAsDataUri($user->username, $secret); ?>" class="qr">
           <input type="hidden" name="secret" value="<?php echo $secret ?>" required>
           <input type="text" name="tfa" maxlength="6" placeholder="・・・・・・" class="qr" required>
           <div class="cluster space-between">
