@@ -30,14 +30,16 @@ if ( $user === null ) {
   </head>
   <body>
     <div class="main">
-      <div class="hero home">
+      <div class="hero">
         <header class="cluster page-header">
           <a href="index.php"><img src="assets/logo.svg" class="logo-header" height="60"></a>
           <?php page_header($user); ?>
         </header>
-        <div class="stack box">
-          <h1>Home</h1>
-          <p>Favourite movie: <?php display(decrypt($user->movie)); ?>
+        <div class="stack home">
+          <div class="stack box">
+            <h1>Home</h1>
+            <p>Favourite movie: <?php display(decrypt($user->movie)); ?>
+          </div>
         </div>
       </div>
     </div>

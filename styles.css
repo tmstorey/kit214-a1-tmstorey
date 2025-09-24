@@ -336,6 +336,16 @@ input[type=checkbox] {
   transform: scale(2, 1);
 }
 
+/* Home */
+
+.home {
+  margin: 4rem;
+}
+
+.home > .box {
+  min-height: 70vh;
+}
+
 /* Tabs */
 
 .tab-container {

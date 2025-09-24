@@ -19,10 +19,10 @@ $user = logged_in_user();
   </head>
   <body>
     <div class="main">
-      <div class="hero form-container">
+      <div class="hero">
         <header class="cluster page-header">
           <a href="index.php"><img src="assets/logo.svg" class="logo-header" height="60"></a>
-          <?php page_header(); ?>
+          <?php page_header($user); ?>
         </header>
         <div class="center whitespace">
           <div class="stack box">
