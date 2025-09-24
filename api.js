@@ -1,0 +1,35 @@
+const input = document.querySelector("#input");
+const output = document.querySelector("#output");
+const text_element = document.querySelector("#text");
+const font_element = document.querySelector("#font");
+
+let sentCall = false;
+
+async function callApi() {
+  const text = encodeURIComponent(text_element.value);
+  const font = encodeURIComponent(font_element.value);
+  const url = `/ascii.php?text=${text}&font=${font}`;
+  sentCall = true;
+  const response = await fetch(url);
+  if (response.ok) {
+    const result = await response.text();
+    output.innerHTML = result;
+  }
+}
+
+input.addEventListener("submit", callApi);
+
+function setFont() {
+  if (output.innerHTML == "" || sentCall == false) {
+    const working = document.querySelector("#working");
+    const font = "#" + font_element.value.replace(/\s/g, "").replace(/^3/, "Three");
+    const template = document.querySelector(font).content;
+    working.appendChild(document.importNode(template, true));
+    let pre = working.getElementsByTagName("pre")[0];
+    output.innerHTML = pre.innerHTML;
+    pre.remove();
+  }
+}
+
+font_element.addEventListener("change", setFont);
+setFont();

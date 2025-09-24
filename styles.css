@@ -343,7 +343,13 @@ input[type=checkbox] {
 }
 
 .home > .box {
-  min-height: 70vh;
+  min-height: 75vh;
+}
+
+/* API */
+
+#output {
+  max-inline-size: none;
 }
 
 /* Tabs */
