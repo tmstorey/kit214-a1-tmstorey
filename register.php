@@ -3,18 +3,25 @@ require 'crypto.php';
 require 'util.php';
 
 $error = null;  // I miss you Option<T>
-if ( ! empty( $_POST ) ) {
-  if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) && isset( $_POST['movie'] ) && isset( $_POST['ip'] ) ) {
-    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-    $movie = encrypt($_POST['movie']);
-    $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
-    $stmt = $con->prepare("INSERT INTO users (username, password, movie, ip) VALUES (?, ?, ?, ?)");
-    $stmt->bind_param('ssss', $_POST['username'], $password, $movie, $_POST['ip']);
-    $stmt->execute();
-    header("Location: tfa.php");
-  }
-  else {
-    $error = "Error registering.";
+
+$user = logged_in_user();
+
+if ( $user !== null ) {
+  header("Location: home.php");
+} else {
+  if ( ! empty( $_POST ) ) {
+    if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) && isset( $_POST['movie'] ) && isset( $_POST['ip'] ) ) {
+      $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+      $movie = encrypt($_POST['movie']);
+      $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
+      $stmt = $con->prepare("INSERT INTO users (username, password, movie, ip) VALUES (?, ?, ?, ?)");
+      $stmt->bind_param('ssss', $_POST['username'], $password, $movie, $_POST['ip']);
+      $stmt->execute();
+      header("Location: tfa.php");
+    }
+    else {
+      $error = "Error registering.";
+    }
   }
 }
 ?>
@@ -35,7 +42,7 @@ if ( ! empty( $_POST ) ) {
     <div class="main">
       <div class="hero form-container">
         <header class="cluster page-header">
-          <a href="index.html"><img src="assets/logo.svg" class="logo-header" height="60"></a>
+          <a href="index.php"><img src="assets/logo.svg" class="logo-header" height="60"></a>
           <?php page_header(); ?>
         </header>
         <form action="" method="post" class="stack box">

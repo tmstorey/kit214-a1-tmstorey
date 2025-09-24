@@ -6,6 +6,8 @@ error_reporting(E_ALL);
 require 'util.php';
 require __DIR__ . '/vendor/autoload.php';
 
+$user = logged_in_user();
+
 $tfa = new RobThree\Auth\TwoFactorAuth(
   $issuer = "AssignmentONE",
   $digits = 6,
@@ -37,8 +39,8 @@ $secret = $tfa->createSecret();
     <div class="main">
       <div class="hero form-container">
         <header class="cluster page-header">
-          <a href="index.html"><img src="assets/logo.svg" class="logo-header" height="60"></a>
-          <?php page_header(); ?>
+          <a href="index.php"><img src="assets/logo.svg" class="logo-header" height="60"></a>
+          <?php page_header($user); ?>
         </header>
         <form action="" method="post" class="stack box">
           <h1>Enable 2FA</h1>

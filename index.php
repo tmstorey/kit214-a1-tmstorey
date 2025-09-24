@@ -1,3 +1,9 @@
+<?php
+session_start();
+require 'util.php';
+
+$user = logged_in_user();
+?>
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -6,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Emoji&text=🧠🔒☁️&display=swap" rel="stylesheet">
     <link href="styles.css" rel="stylesheet">
     <link rel="icon" href="favicon.ico">
@@ -17,11 +23,8 @@
     <div class="main">
       <div class="hero cover">
         <header class="cluster page-header">
-          <a href="index.html"><img src="assets/logo.svg" class="logo-header" height="60"></a>
-          <nav class="cluster page-nav">
-            <a href="login.php">Login</a>
-            <a href="register.php">Register</a>
-          </nav>
+          <a href="index.php"><img src="assets/logo.svg" class="logo-header" height="60"></a>
+          <?php page_header($user); ?>
         </header>
         <hgroup class="hero-heading">
           <div class="stack">
@@ -37,7 +40,7 @@
           <a href="#next">&or;</a>
         </div>
       </div>
-      <section class="fullscreen whitespace" id="next">
+      <section class="fullscreen whitespace gradient1" id="next">
         <div class="center">
           <h2>Designed for KIT214</h2>
         </div>
@@ -89,7 +92,7 @@
           </hgroup>
         </div>
       </section>
-      <section class="whitespace">
+      <section class="whitespace gradient2">
         <div class="center">
           <h2>Site Features</h2>
         </div>
@@ -148,7 +151,7 @@
           </hgroup>
         </div>
       </section>
-      <section class="whitespace">
+      <section class="whitespace gradient3">
         <div class="center">
           <h2>Technical Details</h2>
         </div>
@@ -163,7 +166,7 @@
           </hgroup>
         </div>
       </section>
-      <section class="whitespace fullscreen">
+      <section class="whitespace fullscreen gradient1">
         <div class="center">
           <h2>Another section</h2>
         </div>

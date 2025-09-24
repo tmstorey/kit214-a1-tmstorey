@@ -158,7 +158,7 @@ h2 {
   font-size: 3rem;
   letter-spacing: 0.15rem;
   margin-block-start: 0;
-  margin-block-end: 5rem;
+  margin-block-end: 7rem;
 }
 
 h3 {
@@ -187,8 +187,7 @@ h3, h4, h5, h6 {
 }
 
 .whitespace {
-  padding-block-start: 15vh;
-  padding-block-end: 25vh;
+  padding-block: 15vh;
 }
 
 .fullscreen {
@@ -211,6 +210,18 @@ h3, h4, h5, h6 {
 .main > * {
   background: #0f0020;
   padding-inline: 2rem;
+}
+
+.gradient1 {
+  background: linear-gradient(175deg, #0f0020 10%, #120320, #19052b, #0f0020);
+}
+
+.gradient2 {
+  background: linear-gradient(10deg, #0f0020, #1e0930, #120320, #0f0020);
+}
+
+.gradient3 {
+  background: linear-gradient(170deg, #0f0020, #1e0930, #120320, #0f0020);
 }
 
 /* Header */
@@ -482,7 +493,7 @@ input[type=checkbox] {
     background-position: bottom 0vh center;
   }
   to {
-    background-position: bottom -30vh center;
+    background-position: bottom -50vh center;
   }
 }
 

@@ -7,18 +7,9 @@ session_start();
 require 'crypto.php';
 require 'util.php';
 
-if ( isset($_SESSION['user_id']) ) {
-  $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
-  $stmt = $con->prepare("SELECT * FROM users WHERE id = ?");
-  $stmt->bind_param('s', $_SESSION['user_id']);
-  $stmt->execute();
-  $result = $stmt->get_result();
-  if ($result) {
-    $user = $result->fetch_object();
-  } else {
-    header("Location: login.php");
-  }
-} else {
+$user = logged_in_user();
+
+if ( $user === null ) {
   header("Location: login.php");
 }
 ?>
@@ -39,7 +30,7 @@ if ( isset($_SESSION['user_id']) ) {
     <div class="main">
       <div class="hero home">
         <header class="cluster page-header">
-          <a href="index.html"><img src="assets/logo.svg" class="logo-header" height="60"></a>
+          <a href="index.php"><img src="assets/logo.svg" class="logo-header" height="60"></a>
           <?php page_header($user); ?>
         </header>
         <div class="stack box">

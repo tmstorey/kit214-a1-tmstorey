@@ -3,6 +3,26 @@ if (strpos($_SERVER['REQUEST_URI'], 'util.php')) {
   header("HTTP/1.1 404 Not Found");
 }
 
+function log_request() {
+  //todo
+  return null;
+}
+
+function logged_in_user() {
+  if ( isset($_SESSION['user_id']) ) {
+    $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
+    $stmt = $con->prepare("SELECT * FROM users WHERE id = ?");
+    $stmt->bind_param('s', $_SESSION['user_id']);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    if ($result) {
+      $user = $result->fetch_object();
+      return $user;
+    }
+  }
+  return null;
+}
+
 function display($unescaped) {
   echo htmlspecialchars($unescaped);
 }

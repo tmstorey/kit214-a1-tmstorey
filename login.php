@@ -43,7 +43,7 @@ if ( ! empty( $_POST ) ) {
     <div class="main">
       <div class="hero form-container">
         <header class="cluster page-header">
-          <a href="index.html"><img src="assets/logo.svg" class="logo-header" height="60"></a>
+          <a href="index.php"><img src="assets/logo.svg" class="logo-header" height="60"></a>
           <?php page_header(); ?>
         </header>
         <form action="" method="post" class="stack box">
