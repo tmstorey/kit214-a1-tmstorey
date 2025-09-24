@@ -43,7 +43,11 @@ if ( ! empty( $_POST ) ) {
           <input type="text" name="username" placeholder="Username" required>
           <input type="password" name="password" placeholder="Password" required>
           <input type="text" name="movie" placeholder="Favourite movie" required>
-          <input type="text" name="ip" placeholder="IP address" required>
+          <input type="text" id="ip" name="ip" placeholder="IP address" required>
+          <div class="cluster checkbox-div hidden">
+            <input type="checkbox" id="fill-ip" name="fill-ip" value="<?php echo $_SERVER['REMOTE_ADDR'] ?>"/>
+            <label for="fill-ip">Use current IP address</label>
+          </div>
           <?php
             if ($error !== null) {
               echo '<div class="stack box error"><p>' . $error . '</p></div>';
@@ -53,5 +57,6 @@ if ( ! empty( $_POST ) ) {
         </form>
       </div>
     </div>
+    <script src="fill_ip.js"></script>
   </body>
 </html>
