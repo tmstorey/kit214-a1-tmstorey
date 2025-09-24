@@ -38,7 +38,7 @@ if ( $user === null ) {
         <div class="stack home">
           <div class="stack box">
             <h1>Home</h1>
-            <p>Favourite movie: <?php display(decrypt($user->movie)); ?>
+            <p>Favourite movie: <?php display(decrypt($user->movie)); ?></p>
           </div>
         </div>
       </div>
