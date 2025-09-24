@@ -1,6 +1,8 @@
 <?php
 if (strpos($_SERVER['REQUEST_URI'], 'crypto.php')) {
   header("HTTP/1.1 404 Not Found");
+  include '404.php';
+  exit;
 }
 
 function encrypt($plaintext) {

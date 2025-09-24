@@ -10,8 +10,10 @@ require __DIR__ . '/vendor/autoload.php';
 
 $error = null;
 $user = logged_in_user();
-if( $user == null ) {
-  header("Location: login.php");
+if ( $user === null ) {
+  header("HTTP/1.1 401 Unauthorized");
+  include '401.php';
+  exit;
 }
 if( $user->tfa != null ) {
   //header("Location: home.php");

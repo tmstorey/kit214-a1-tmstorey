@@ -31,7 +31,7 @@ $user = logged_in_user();
             <h1>AssignmentONE</h1>
             <p class="subheading">Your number one solution for KIT214 assignments</p>
             <p>
-              <a href="login.php" class="button">Get Started</a>
+              <a href="register.php" class="button">Get Started</a>
             </p>
           </div>
           <img src="assets/logo.svg" class="logo-hero">

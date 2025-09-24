@@ -10,7 +10,9 @@ require 'util.php';
 $user = logged_in_user();
 
 if ( $user === null ) {
-  header("Location: login.php");
+  header("HTTP/1.1 401 Unauthorized");
+  include '401.php';
+  exit;
 }
 ?>
 <!DOCTYPE html>
