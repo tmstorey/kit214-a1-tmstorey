@@ -270,6 +270,10 @@ input.qr {
   letter-spacing: 0.2rem;
 }
 
+input[type=text]:disabled {
+  color: #000;
+}
+
 input[type=checkbox] {
   transform: scale(1.4);
 }
