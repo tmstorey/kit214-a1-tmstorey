@@ -1,9 +1,22 @@
 <?php
+session_start();
+
 require 'crypto.php';
 require 'util.php';
 
-$error = null;  // I miss you Option<T>
+function get_id_from_username($db, $username) {
+  $select_stmt = $db->prepare("SELECT id FROM users WHERE username = ?");
+  $select_stmt->bind_param('s', $username);
+  $select_stmt->execute();
+  $result = $select_stmt->get_result();
+  $user = $result->fetch_object();
+  if ($user === null) {
+    return null;
+  }
+  return $user->id;
+}
 
+$error = null;  // I miss you Option<T>
 $user = logged_in_user();
 
 if ( $user !== null ) {
@@ -11,15 +24,22 @@ if ( $user !== null ) {
 } else {
   if ( ! empty( $_POST ) ) {
     if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) && isset( $_POST['movie'] ) && isset( $_POST['ip'] ) ) {
-      $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-      $movie = encrypt($_POST['movie']);
       $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
-      $stmt = $con->prepare("INSERT INTO users (username, password, movie, ip) VALUES (?, ?, ?, ?)");
-      $stmt->bind_param('ssss', $_POST['username'], $password, $movie, $_POST['ip']);
-      $stmt->execute();
-      header("Location: tfa.php");
-    }
-    else {
+      $id = get_id_from_username($con, $_POST['username']);
+      if ($id === null) {
+        $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+        $movie = encrypt($_POST['movie']);
+        $insert_stmt = $con->prepare("INSERT INTO users (username, password, movie, ip) VALUES (?, ?, ?, ?)");
+        $insert_stmt->bind_param('ssss', $_POST['username'], $password, $movie, $_POST['ip']);
+        $insert_stmt->execute();
+        usleep(10000);
+        $id = get_id_from_username($con, $_POST['username']);
+        $_SESSION['user_id'] = $id;
+        header("Location: tfa.php");
+      } else {
+        $error = "Username already taken: " . $_POST['username'];
+      }
+    } else {
       $error = "Error registering.";
     }
   }

@@ -25,7 +25,8 @@ nav,
 main,
 section,
 hgroup,
-footer {
+footer,
+iframe {
   max-inline-size: none;
 }
 
@@ -281,8 +282,8 @@ input.qr {
   letter-spacing: 0.2rem;
 }
 
-input[type=text]:disabled {
-  color: #000;
+input[type=text]:read-only {
+  filter: brightness(80%);
 }
 
 input[type=checkbox] {
