@@ -11,11 +11,8 @@ require __DIR__ . '/vendor/autoload.php';
 $error = null;
 $db = get_db();
 $user = logged_in_user($db);
-if ( $user === null ) {
-  header("HTTP/1.1 401 Unauthorized");
-  include '401.php';
-  exit;
-}
+logged_in_or_401($user, $db);
+log_request(true, $user, $db);
 if( $user->tfa != null ) {
   //header("Location: home.php");
 }

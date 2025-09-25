@@ -3,6 +3,7 @@ session_start();
 require 'util.php';
 
 $error = false;
+log_request(true);
 
 if ( ! empty( $_POST ) ) {
   if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) ) {

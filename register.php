@@ -7,6 +7,7 @@ require 'util.php';
 $error = null;  // I miss you Option<T>
 $db = get_db();
 $user = logged_in_user($db);
+log_request(true, $user, $db);
 $select_stmt = $db->prepare("SELECT id FROM users WHERE username = ?");
 
 function get_id_from_username($db, $username) {
