@@ -28,10 +28,10 @@ function countryCodeToFlag($cc) {
 }
 
 function latlong($ll) {
-  $l0 = htmlspecialchars($ll[0]);
-  $l1 = htmlspecialchars($ll[1]);
-  $url = "https://www.openstreetmap.org/#map=14/". $l0 . "/" . $l1;
-  return '<a href="' . $url . '">('. $l0 . ", " . $l1 . ")</a>";
+  $lat = htmlspecialchars($ll[0]);
+  $long = htmlspecialchars($ll[1]);
+  $url = "https://www.openstreetmap.org/#map=14/". $lat . "/" . $long;
+  return '(<a href="' . $url . '">'. $lat . ", " . $long . "</a>)";
 }
 
 $client = new Client();
