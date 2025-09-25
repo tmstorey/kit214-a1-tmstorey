@@ -10,10 +10,17 @@ function log_request() {
   return null;
 }
 
-function logged_in_user() {
+function get_db() {
+  $db = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
+  return $db;
+}
+
+function logged_in_user($db = null) {
   if ( isset($_SESSION['user_id']) ) {
-    $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
-    $stmt = $con->prepare("SELECT * FROM users WHERE id = ?");
+    if ($db === null) {
+      $db = get_db();
+    }
+    $stmt = $db->prepare("SELECT * FROM users WHERE id = ?");
     $stmt->bind_param('s', $_SESSION['user_id']);
     $stmt->execute();
     $result = $stmt->get_result();

@@ -9,7 +9,8 @@ require 'crypto.php';
 require __DIR__ . '/vendor/autoload.php';
 
 $error = null;
-$user = logged_in_user();
+$db = get_db();
+$user = logged_in_user($db);
 if ( $user === null ) {
   header("HTTP/1.1 401 Unauthorized");
   include '401.php';
@@ -37,8 +38,7 @@ if ( ! empty( $_POST ) && isset( $_POST['secret'] ) && isset( $_POST['tfa'] ) ) 
   $secret = $_POST['secret'];
   $result = $tfa->verifyCode($secret, $_POST['tfa'], $discrepancy = 1, $time = null, $timeslice);
   if ($result == true) {
-    $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
-    $insert_stmt = $con->prepare("UPDATE users SET tfa = ?, timeslice = ? WHERE id = ?");
+    $insert_stmt = $db->prepare("UPDATE users SET tfa = ?, timeslice = ? WHERE id = ?");
     $insert_stmt->bind_param('sii', encrypt($secret), $timeslice, $user->id);
     $insert_stmt->execute();
     header("Location: recovery.php");

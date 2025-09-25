@@ -1,7 +1,8 @@
 <?php
-session_start();
-require 'util.php';
-
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+  require 'util.php';
+}
 $user = logged_in_user();
 ?>
 <!DOCTYPE html>

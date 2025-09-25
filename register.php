@@ -17,23 +17,23 @@ function get_id_from_username($db, $username) {
 }
 
 $error = null;  // I miss you Option<T>
-$user = logged_in_user();
+$db = get_db();
+$user = logged_in_user($db);
 
 if ( $user !== null ) {
   header("Location: home.php");
 } else {
   if ( ! empty( $_POST ) ) {
     if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) && isset( $_POST['movie'] ) && isset( $_POST['ip'] ) ) {
-      $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
-      $id = get_id_from_username($con, $_POST['username']);
+      $id = get_id_from_username($db, $_POST['username']);
       if ($id === null) {
         $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
         $movie = encrypt($_POST['movie']);
-        $insert_stmt = $con->prepare("INSERT INTO users (username, password, movie, ip) VALUES (?, ?, ?, ?)");
+        $insert_stmt = $db->prepare("INSERT INTO users (username, password, movie, ip) VALUES (?, ?, ?, ?)");
         $insert_stmt->bind_param('ssss', $_POST['username'], $password, $movie, $_POST['ip']);
         $insert_stmt->execute();
         usleep(10000);
-        $id = get_id_from_username($con, $_POST['username']);
+        $id = get_id_from_username($db, $_POST['username']);
         $_SESSION['user_id'] = $id;
         header("Location: tfa.php");
       } else {

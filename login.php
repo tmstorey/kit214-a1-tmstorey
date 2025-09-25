@@ -6,8 +6,8 @@ $error = false;
 
 if ( ! empty( $_POST ) ) {
   if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) ) {
-    $con = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
-    $stmt = $con->prepare("SELECT * FROM users WHERE username = ?");
+    $db = get_db();
+    $stmt = $db->prepare("SELECT * FROM users WHERE username = ?");
     $stmt->bind_param('s', $_POST['username']);
     $stmt->execute();
     $result = $stmt->get_result();
