@@ -8,7 +8,7 @@ let sentCall = false;
 async function callApi() {
   const text = encodeURIComponent(text_element.value);
   const font = encodeURIComponent(font_element.value);
-  const url = `/ascii.php?text=${text}&font=${font}`;
+  const url = `/asciified.php?text=${text}&font=${font}`;
   sentCall = true;
   const response = await fetch(url);
   if (response.ok) {
