@@ -6,12 +6,47 @@ error_reporting(E_ALL);
 session_start();
 require 'crypto.php';
 require 'util.php';
+require __DIR__ . '/vendor/autoload.php';
+
+use GuzzleHttp\Client;
 
 $db = get_db();
 $user = logged_in_user($db);
 
 logged_in_or_401($user, $db);
 log_request(true, $user, $db);
+
+function charToRegionalIndicator($c) {
+  $ascii = ord($c);
+  $codepoint = $ascii + hexdec("1F1A5");
+  return mb_chr($codepoint);
+}
+
+function countryCodeToFlag($cc) {
+  $cc = str_split($cc);
+  return charToRegionalIndicator($cc[0]) . charToRegionalIndicator($cc[1]);
+}
+
+function latlong($ll) {
+  $l0 = htmlspecialchars($ll[0]);
+  $l1 = htmlspecialchars($ll[1]);
+  $url = "https://www.openstreetmap.org/#map=14/". $l0 . "/" . $l1;
+  return '<a href="' . $url . '">('. $l0 . ", " . $l1 . ")</a>";
+}
+
+$client = new Client();
+$url = 'https://ip-to-location1.p.rapidapi.com/myip?ip=' . $user->ip;
+$response = $client->request('GET', $url, [
+	'headers' => [
+		'x-rapidapi-host' => 'ip-to-location1.p.rapidapi.com',
+		'x-rapidapi-key' => getenv("RAPIDAPI_KEY"),
+	],
+]);
+$location = json_decode($response->getBody());
+$city = $location->geo->city;
+$ll = $location->geo->ll;
+$country = $location->geo->country;
+$ip_location = htmlspecialchars($city) . ", " . countryCodeToFlag($country) . ", "  . latlong($ll);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -37,6 +72,7 @@ log_request(true, $user, $db);
           <div class="stack box">
             <h1>Home</h1>
             <p>Favourite movie: <?php display(decrypt($user->movie)); ?></p>
+            <p>IP address location: <?php echo $ip_location; ?></p>
           </div>
         </div>
       </div>

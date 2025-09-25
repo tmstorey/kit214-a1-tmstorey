@@ -18,7 +18,7 @@ function log_request($allowed, $user = null, $db = null) {
     $user = logged_in_user($db);
   }
   $username = null;
-  if ($user !== null) {
+  if ($user !== null) { // Option::or() weeps softly
     $username = $user->username;
   }
   $stmt = $db->prepare("INSERT INTO log (ip, url, username, allowed) VALUES (?, ?, ?, ?)");
@@ -48,7 +48,7 @@ function logged_in_or_401($user, $db = null) {
     $db = get_db();
   }
   if ( $user === null ) {
-    log_request(false, $db);
+    log_request(false, $user, $db);
     header("HTTP/1.1 401 Unauthorized");
     include '401.php';
     exit;
@@ -60,7 +60,7 @@ function tfa_or_403($user, $db = null) {
     $db = get_db();
   }
   if ( $user == null || $user->tfa === null ) {
-    log_request(false, $db);
+    log_request(false, $user, $db);
     header("HTTP/1.1 403 Forbidden");
     include '403.php';
     exit;
