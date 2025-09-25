@@ -19,7 +19,7 @@ log_request(true, $user, $db);
     <link href="styles.css" rel="stylesheet">
     <link rel="icon" href="favicon.ico">
     <title>AssignmentONE</title>
-    <script src="https://flackr.github.io/scroll-timeline/dist/scroll-timeline.js"></script>
+    <script src="js/external/scroll-timeline.js"></script>
   </head>
   <body>
     <div class="main">
