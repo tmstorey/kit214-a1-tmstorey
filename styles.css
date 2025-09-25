@@ -288,6 +288,10 @@ input[type=checkbox] {
   transform: scale(1.4);
 }
 
+select {
+  transform: scale(1.1) translateY(-0.05rem);
+}
+
 .checkbox-div {
   --gap: 0.7rem;
   margin-inline: 0.2rem;

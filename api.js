@@ -2,6 +2,7 @@ const input = document.querySelector("#input");
 const output = document.querySelector("#output");
 const text_element = document.querySelector("#text");
 const font_element = document.querySelector("#font");
+const reset_btn = document.querySelector("#reset");
 
 let sentCall = false;
 
@@ -18,6 +19,14 @@ async function callApi() {
 }
 
 input.addEventListener("submit", callApi);
+
+function resetForm() {
+  text_element.value = "";
+  sentCall = false;
+  setFont();
+}
+
+reset_btn.addEventListener("click", resetForm);
 
 function setFont() {
   if (output.innerHTML == "" || sentCall == false) {
