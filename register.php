@@ -4,8 +4,13 @@ session_start();
 require 'crypto.php';
 require 'util.php';
 
+$error = null;  // I miss you Option<T>
+$db = get_db();
+$user = logged_in_user($db);
+$select_stmt = $db->prepare("SELECT id FROM users WHERE username = ?");
+
 function get_id_from_username($db, $username) {
-  $select_stmt = $db->prepare("SELECT id FROM users WHERE username = ?");
+  global $select_stmt;
   $select_stmt->bind_param('s', $username);
   $select_stmt->execute();
   $result = $select_stmt->get_result();
@@ -15,10 +20,6 @@ function get_id_from_username($db, $username) {
   }
   return $user->id;
 }
-
-$error = null;  // I miss you Option<T>
-$db = get_db();
-$user = logged_in_user($db);
 
 if ( $user !== null ) {
   header("Location: home.php");

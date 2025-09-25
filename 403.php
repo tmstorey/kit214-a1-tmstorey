@@ -29,6 +29,9 @@ $user = logged_in_user();
           <div class="stack box">
             <h1>Forbidden</h1>
             <p>You are not authorised to access this page.</p>
+            <p>
+              <a href="home.php" class="button">Return Home</a>
+            </p>
           </div>
         </div>
       </div>
