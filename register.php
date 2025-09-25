@@ -3,6 +3,7 @@ session_start();
 
 require 'crypto.php';
 require 'util.php';
+require __DIR__ . '/vendor/autoload.php';
 
 $error = null;  // I miss you Option<T>
 $db = get_db();
@@ -27,19 +28,25 @@ if ( $user !== null ) {
 } else {
   if ( ! empty( $_POST ) ) {
     if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) && isset( $_POST['movie'] ) && isset( $_POST['ip'] ) ) {
-      $id = get_id_from_username($db, $_POST['username']);
-      if ($id === null) {
-        $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-        $movie = encrypt($_POST['movie']);
-        $insert_stmt = $db->prepare("INSERT INTO users (username, password, movie, ip) VALUES (?, ?, ?, ?)");
-        $insert_stmt->bind_param('ssss', $_POST['username'], $password, $movie, $_POST['ip']);
-        $insert_stmt->execute();
-        usleep(10000);
+      $zxcvbn = new Zxcvbn();
+      $strength = $zxcvbn->passwordStrength($_POST['password'], [$_POST['username'], "Assignment", "ONE"]);
+      if ($strength['score'] >= 2) {
         $id = get_id_from_username($db, $_POST['username']);
-        $_SESSION['user_id'] = $id;
-        header("Location: tfa.php");
+        if ($id === null) {
+          $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+          $movie = encrypt($_POST['movie']);
+          $insert_stmt = $db->prepare("INSERT INTO users (username, password, movie, ip) VALUES (?, ?, ?, ?)");
+          $insert_stmt->bind_param('ssss', $_POST['username'], $password, $movie, $_POST['ip']);
+          $insert_stmt->execute();
+          usleep(10000);
+          $id = get_id_from_username($db, $_POST['username']);
+          $_SESSION['user_id'] = $id;
+          header("Location: tfa.php");
+        } else {
+          $error = "Username already taken: " . $_POST['username'];
+        }
       } else {
-        $error = "Username already taken: " . $_POST['username'];
+        $error = "Password too weak.";
       }
     } else {
       $error = "Error registering.";
@@ -69,8 +76,11 @@ if ( $user !== null ) {
         </header>
         <form action="" method="post" class="stack box">
           <h1>Register</h1>
-          <input type="text" name="username" placeholder="Username" required>
-          <input type="password" name="password" placeholder="Password" required>
+          <input id="username" type="text" name="username" placeholder="Username" required>
+          <div class="stack close">
+            <input id="password" type="password" name="password" placeholder="Password" required>
+            <meter id="password-meter" min="-1" low="2" high="2" max="4" optimum="4" value="-1">Weak</meter>
+          </div>
           <input type="text" name="movie" placeholder="Favourite movie" required>
           <input type="text" id="ip" name="ip" placeholder="IP address" required>
           <div class="cluster checkbox-div hidden">
@@ -86,6 +96,7 @@ if ( $user !== null ) {
         </form>
       </div>
     </div>
-    <script src="fill_ip.js"></script>
+    <script src="js/register.js"></script>
+    <script defer src="js/external/zxcvbn.js"></script>
   </body>
 </html>

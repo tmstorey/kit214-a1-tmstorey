@@ -13,10 +13,6 @@
   max-inline-size: 60ch;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 html,
 body,
 div,
@@ -28,6 +24,10 @@ hgroup,
 footer,
 iframe {
   max-inline-size: none;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -195,6 +195,10 @@ h3, h4, h5, h6 {
   margin-block: auto;
 }
 
+.close > * {
+  --space: 0.5rem;
+}
+
 .hidden {
   display: none;
 }
@@ -295,6 +299,11 @@ select {
 .checkbox-div {
   --gap: 0.7rem;
   margin-inline: 0.2rem;
+}
+
+meter {
+  inline-size: 95%;
+  margin-inline: auto;
 }
 
 /* Hero */

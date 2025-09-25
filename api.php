@@ -139,6 +139,6 @@ log_request(true, $user, $db);
       </div>
     </div>
     <?php include "asciified_fonts.php" ?>
-    <script src="api.js"></script>
+    <script src="js/api.js"></script>
   </body>
 </html>

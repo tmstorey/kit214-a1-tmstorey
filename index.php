@@ -177,6 +177,6 @@ log_request(true, $user, $db);
         </div>
       </section>
     </div>
-    <script src="tabs.js"></script>
+    <script src="js/tabs.js"></script>
   </body>
 </html>
