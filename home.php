@@ -46,7 +46,7 @@ $location = json_decode($response->getBody());
 $city = $location->geo->city;
 $ll = $location->geo->ll;
 $country = $location->geo->country;
-$ip_location = htmlspecialchars($city) . ", " . countryCodeToFlag($country) . ", "  . latlong($ll);
+$ip_location = htmlspecialchars($city) . ', <span class="flag">' . countryCodeToFlag($country) . "</span>, "  . latlong($ll);
 ?>
 <!DOCTYPE html>
 <html lang="en">

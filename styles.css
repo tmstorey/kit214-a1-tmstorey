@@ -186,6 +186,12 @@ h3, h4, h5, h6 {
   font-size: 3rem;
 }
 
+.flag {
+  font-size: 1.6rem;
+  display: inline-block;
+  transform: translateY(0.2rem) translateX(-0.05rem);
+}
+
 .whitespace {
   padding-block: 15vh;
 }
