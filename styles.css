@@ -212,6 +212,11 @@ h3, h4, h5, h6 {
   margin-block: auto;
 }
 
+.almost-fullscreen {
+  min-block-size: calc(100vh - calc(8rem + 60px));
+  margin-block: auto;
+}
+
 .close > * {
   --space: 0.6rem;
 }
@@ -326,6 +331,20 @@ meter {
 
 #password-error {
   max-inline-size: 10rem;
+}
+
+/* Recovery */
+
+.recovery-codes {
+  --threshold: 10ch;
+  font-family: 'Courier New', Courier, monospace, monospace;
+  /* The joys of CSS: https://stackoverflow.com/questions/38781089/font-family-monospace-monospace */
+}
+
+.recovery-codes ul {
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
 }
 
 /* Table */

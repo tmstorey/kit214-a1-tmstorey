@@ -65,7 +65,11 @@ if ( ! empty( $_POST ) && isset( $_POST['tfa'] ) ) {
         <form action="" method="post" class="stack box">
           <?php
             if ($error !== null) {
-              echo '<div class="stack box error"><p>' . $error . '</p></div>';
+              echo '<div class="stack box error"><p>'
+              . $error
+              . '</p><p>'
+              . '<a href="recover.php">Use recovery code</a>'
+              . '</p></div>';
             }
           ?>
           <h1>Enter 2FA code</h1>

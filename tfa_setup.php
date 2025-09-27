@@ -31,7 +31,7 @@ $tfa = new RobThree\Auth\TwoFactorAuth(
   $qrcodeprovider = new RobThree\Auth\Providers\Qr\BaconQrCodeProvider(
     $borderWidth = 4,
     $backgroundColour = '#ffffff',
-    $foregroundColour = '#000000',
+    $foregroundColour = '#480079',
     $format = 'svg'
   )
 );
@@ -44,8 +44,7 @@ if ( ! empty( $_POST ) && isset( $_POST['secret'] ) && isset( $_POST['tfa'] ) ) 
     $insert_stmt = $db->prepare("UPDATE users SET tfa = ?, timeslice = ? WHERE id = ?");
     $insert_stmt->bind_param('sii', encrypt($secret), $timeslice, $user->id);
     $insert_stmt->execute();
-    unset($_SESSION['registration']);
-    header("Location: recovery.php");
+    header("Location: recovery_codes.php");
   } else {
     $error = "Incorrect code.";
   }
