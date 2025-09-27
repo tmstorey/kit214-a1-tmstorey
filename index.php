@@ -102,7 +102,7 @@ log_request(true, $user, $db);
       </section>
       <section class="whitespace gradient2">
         <div class="center">
-          <h2>Site Features</h2>
+          <h2>Pages</h2>
         </div>
         <div class="stack center vine">
           <div class="switcher">
@@ -146,6 +146,15 @@ log_request(true, $user, $db);
               <img src="assets/group.jpg">
             </div>
             <div>
+              <h3>API Page</h3>
+              <p>Text</p>
+            </div>
+          </div>
+          <div class="switcher">
+            <div>
+              <img src="assets/development.jpg">
+            </div>
+            <div>
               <h3>Logs Page</h3>
               <p>Text</p>
             </div>
@@ -161,7 +170,7 @@ log_request(true, $user, $db);
       </section>
       <section class="whitespace gradient3">
         <div class="center">
-          <h2>Technical Details</h2>
+          <h2>Site Features</h2>
         </div>
         <div class="center">
           <p>Todo</p>

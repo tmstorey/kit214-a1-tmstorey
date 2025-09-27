@@ -4,7 +4,32 @@
 
 ## Features
 
-* Todo
+* Login
+* Logout
+* Password hashing — with salt!
+* Password strength meter
+* Two factor authentication
+* QR codes
+* Data encryption
+* Recovery codes
+* JavaScript
+* Prepared SQL statements
+* Libraries
+* Environment variables
+* Error messages
+* Documentation
+* HTTP requests
+* Logs
+* MVC
+* Tables
+* Lists
+* JSON
+* IP address geolocation
+* Unicode arithmetic
+* ASCII art
+* Parallax
+* Emoji
+* And much more...
 
 ## Configuration
 
