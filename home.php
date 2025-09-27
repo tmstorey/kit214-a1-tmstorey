@@ -15,6 +15,7 @@ require 'util.php';
 require __DIR__ . '/vendor/autoload.php';
 
 use GuzzleHttp\Client;
+use League\ISO3166\ISO3166;
 
 $db = get_db();
 $user = logged_in_user($db);
@@ -66,19 +67,33 @@ function latlong($ll) {
   return '(<a href="' . $url . '">'. $lat . ", " . $long . "</a>)";
 }
 
-$client = new Client();
-$url = 'https://ip-to-location1.p.rapidapi.com/myip?ip=' . $user->ip;
-$response = $client->request('GET', $url, [
-	'headers' => [
-		'x-rapidapi-host' => 'ip-to-location1.p.rapidapi.com',
-		'x-rapidapi-key' => getenv("RAPIDAPI_KEY"),
-	],
-]);
-$location = json_decode($response->getBody());
-$city = $location->geo->city;
-$ll = $location->geo->ll;
-$country = $location->geo->country;
-$ip_location = htmlspecialchars($city) . ', <span class="flag">' . countryCodeToFlag($country) . "</span>, "  . latlong($ll);
+/**
+ * Returns location in human-readable format.
+ * 
+ * @param string  $ip IP address
+ *
+ * @return string
+ */
+function location($ip) {
+  $client = new Client();
+  $url = 'https://ip-to-location1.p.rapidapi.com/myip?ip=' . $ip;
+  $response = $client->request('GET', $url, [
+    'headers' => [
+      'x-rapidapi-host' => 'ip-to-location1.p.rapidapi.com',
+      'x-rapidapi-key' => getenv("RAPIDAPI_KEY"),
+    ],
+  ]);
+  $location = json_decode($response->getBody());
+  $city = $location->geo->city;
+  $ll = $location->geo->ll;
+  $country = $location->geo->country;
+  $country_name = (new ISO3166)->alpha2($country)["name"];
+  $location_str = htmlspecialchars($city)
+    . ", " . htmlspecialchars($country_name)
+    . ' <span class="flag">' . countryCodeToFlag($country) . "</span>, "
+    . latlong($ll);
+  return $location_str;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -117,8 +132,8 @@ $ip_location = htmlspecialchars($city) . ', <span class="flag">' . countryCodeTo
               </span>
             </div>
             <h1>Home</h1>
-            <p>Favourite movie: <?php display(decrypt($user->movie)); ?></p>
-            <p>IP address location: <?php echo $ip_location; ?></p>
+            <p><strong>Favourite movie:</strong> <?php display(decrypt($user->movie)); ?></p>
+            <p><strong>IP address location:</strong> <?php echo location($user->ip); ?></p>
           </div>
         </div>
       </div>

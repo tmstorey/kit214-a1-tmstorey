@@ -26,9 +26,10 @@ function get_db() {
 /**
  * Logs page request
  *
- * @param bool        $allowed  Whether the request was allowed
- * @param object|null $user     User object
- * @param mysqli|null $db       Database connection
+ * @param   bool        $allowed  Whether the request was allowed
+ * @param   object|null $user     User object
+ * @param   mysqli|null $db       Database connection
+ * @global  array       $_SERVER  PHP server information
  *
  * @return void
  */
@@ -51,7 +52,8 @@ function log_request($allowed, $user = null, $db = null) {
 /**
  * Gets logged in user
  *
- * @param mysqli|null $db Database connection
+ * @param   mysqli|null $db       Database connection
+ * @global  array       $_SESSION PHP session storage
  *
  * @return object|null
  */

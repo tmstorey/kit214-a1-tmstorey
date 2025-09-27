@@ -5,16 +5,25 @@
  * @author  TM Storey <tmstorey@utas.edu.au>
  */
 
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
 session_start();
 
 require 'crypto.php';
 require 'util.php';
 require __DIR__ . '/vendor/autoload.php';
 
-$error = null;  // I miss you Option<T>
+use ZxcvbnPhp\Zxcvbn;
+
 $db = get_db();
 $user = logged_in_user($db);
+if ( $user !== null ) {
+  header("Location: home.php");
+}
 log_request(true, $user, $db);
+
+$error = null;  // I miss you Option<T>
 $select_stmt = $db->prepare("SELECT id FROM users WHERE username = ?");
 
 /**
@@ -38,35 +47,53 @@ function get_id_from_username($username) {
   return $user->id;
 }
 
-if ( $user !== null ) {
-  header("Location: home.php");
-} else {
-  if ( ! empty( $_POST ) ) {
-    if ( isset( $_POST['username'] ) && isset( $_POST['password'] ) && isset( $_POST['movie'] ) && isset( $_POST['ip'] ) ) {
-      $zxcvbn = new Zxcvbn();
-      $strength = $zxcvbn->passwordStrength($_POST['password'], [$_POST['username'], "Assignment", "ONE"]);
-      if ($strength['score'] >= 2) {
-        $id = get_id_from_username($_POST['username']);
-        if ($id === null) {
-          $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-          $movie = encrypt($_POST['movie']);
-          $insert_stmt = $db->prepare("INSERT INTO users (username, password, movie, ip) VALUES (?, ?, ?, ?)");
-          $insert_stmt->bind_param('ssss', $_POST['username'], $password, $movie, $_POST['ip']);
-          $insert_stmt->execute();
-          usleep(10000);
-          $id = get_id_from_username($_POST['username']);
-          $_SESSION['user_id'] = $id;
-          header("Location: tfa.php");
-        } else {
-          $error = "Username already taken: " . $_POST['username'];
-        }
-      } else {
-        $error = "Password too weak.";
-      }
-    } else {
-      $error = "Error registering.";
-    }
+/**
+ * Registers user.
+ * 
+ * @global  mysqli  $db       Database
+ * @global  array   $_POST    POST parameters
+ * @global  array   $_SESSION PHP session storage
+ *
+ * @return void
+ */
+function register() {
+  global $db;
+
+  if ( !isset( $_POST['username'] ) || !isset( $_POST['password'] ) || !isset( $_POST['movie'] ) || !isset( $_POST['ip'] ) ) {
+    $error = "Error registering.";
+    return;
   }
+
+  $zxcvbn = new Zxcvbn();
+  $strength = $zxcvbn->passwordStrength($_POST['password'], [$_POST['username'], "Assignment", "ONE"]);
+  if ($strength['score'] < 2) {
+    $error = "Password too weak.";
+    return;
+  }
+
+  $username = htmlspecialchars($_POST['username']);
+  $id = get_id_from_username($username);
+  if ($id !== null) {
+    $error = "Username already taken: " . $username;
+    return;
+  }
+
+  $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+  $movie = encrypt($_POST['movie']);
+  $ip = htmlspecialchars($_POST['ip']);
+
+  $insert_stmt = $db->prepare("INSERT INTO users (username, password, movie, ip) VALUES (?, ?, ?, ?)");
+  $insert_stmt->bind_param('ssss', $username, $password, $movie, $ip);
+  $insert_stmt->execute();
+
+  usleep(10000);
+  $id = get_id_from_username($_POST['username']);
+  $_SESSION['user_id'] = $id;
+  header("Location: tfa.php");
+}
+
+if ( ! empty( $_POST ) ) {
+  register();
 }
 ?>
 <!DOCTYPE html>
@@ -97,10 +124,12 @@ if ( $user !== null ) {
             <meter id="password-meter" class="hidden" min="-1" low="2" high="2" max="4" optimum="4" value="-1">Weak</meter>
           </div>
           <input type="text" name="movie" placeholder="Favourite movie" required>
-          <input type="text" id="ip" name="ip" placeholder="IP address" required>
-          <div class="cluster checkbox-div hidden">
-            <input type="checkbox" id="fill-ip" name="fill-ip" value="<?php echo $_SERVER['REMOTE_ADDR'] ?>"/>
-            <label for="fill-ip">Use current IP address</label>
+          <div class="stack close">
+            <input type="text" id="ip" name="ip" placeholder="IP address" required>
+            <div class="cluster checkbox-div hidden">
+              <input type="checkbox" id="fill-ip" name="fill-ip" value="<?php echo $_SERVER['REMOTE_ADDR'] ?>"/>
+              <label for="fill-ip">Use current IP address</label>
+            </div>
           </div>
           <?php
             if ($error !== null) {
