@@ -73,8 +73,8 @@ if (isset( $_GET['ip'] )) {
                 </span>
               </div>
               <form action="" method="get" class="cluster">
-                <input type="text" name="ip" placeholder="Filter by IP address" value="<?php echo $ip ? $ip : ""; ?>" required>
                 <input type="hidden" name="format" value="<?php echo $format; ?>" required>
+                <input type="text" name="ip" placeholder="Filter by IP address" value="<?php echo $ip ? $ip : ""; ?>" required>
                 <input type="submit" value="Search" class="button">
                 <a href="logs.php?<?php echo "&format=" . $format; ?>" class="button">Reset</a>
               </form>
