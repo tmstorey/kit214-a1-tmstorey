@@ -19,7 +19,7 @@ class ViewTable {
       $tr = $tr . "<td>" . $log->ip . "</td>";
       $tr = $tr . "<td>" . $log->url . "</td>";
       $tr = $tr . "<td>" . $log->username . "</td>";
-      $tr = $tr . "<td>" . ($log->allowed ? "Allowed</td>" : "Denied</td>");
+      $tr = $tr . ($log->allowed ? "<td>Allowed</td>" : '<td class="denied">Denied</td>');
       $tbody = $tbody . $tr . "</tr>\n";
     }
     echo "<table>". $thead . $tbody . "\n</tbody>\n</table>";

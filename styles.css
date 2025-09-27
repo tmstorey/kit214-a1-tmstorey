@@ -70,6 +70,13 @@ iframe {
   padding: 2rem;
 }
 
+.box.small {
+  border-radius: 1rem;
+  padding-block: 0.7rem;
+  padding-inline: 1rem;
+  margin-inline-start: -0.4rem;
+}
+
 
 .cluster {
   display: flex;
@@ -192,6 +199,10 @@ h3, h4, h5, h6 {
   transform: translateY(0.2rem) translateX(-0.05rem);
 }
 
+.no-underline {
+  text-decoration: none;
+}
+
 .whitespace {
   padding-block: 15vh;
 }
@@ -202,7 +213,7 @@ h3, h4, h5, h6 {
 }
 
 .close > * {
-  --space: 0.5rem;
+  --space: 0.6rem;
 }
 
 .hidden {
@@ -310,6 +321,44 @@ select {
 meter {
   inline-size: 95%;
   margin-inline: auto;
+}
+
+/* Table */
+
+table {
+  border-collapse: collapse;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+table > * {
+  font-variant-numeric: tabular-nums;
+}
+
+thead td {
+  font-weight: bold;
+  padding-block: 0.4rem;
+}
+
+td {
+  padding-inline: 0.4rem;
+  min-inline-size: 12ch;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+tr > :first-child {
+  min-inline-size: 0;
+}
+
+tr > :last-child {
+  min-inline-size: 0;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.denied {
+  color: indianred;
 }
 
 /* Hero */
