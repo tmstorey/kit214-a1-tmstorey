@@ -4,6 +4,10 @@ include_once("/var/www/html/mvc/view/ViewJson.php");
 include_once("/var/www/html/mvc/view/ViewList.php");
 include_once("/var/www/html/mvc/view/ViewTable.php");
 
+/**
+ * Controller object. Displays data in view based on parameters passed to
+ * execute() function.
+ */
 class Controller
 {
   public const ACTION_VIEW_ALL = 1;
@@ -13,11 +17,25 @@ class Controller
   public const VIEW_TABLE = 5;
   public $model;
 
+  /**
+   * Constructor. Initializes a model.
+   *
+   * @return void
+   */
   public function __construct()
   {
     $this->model = new Model();
   }
 
+  /**
+   * Displays data in view based on parameters $view and $action.
+   *
+   * @param int         $view   Constant corresponding to view used
+   * @param int         $action Constant corresponding to action used
+   * @param string|null $ip   IP address if using ACTION_VIEW_BY_IP
+   *
+   * @return void
+   */
   public function execute($view, $action, $ip = null)
   {
     if ($action == self::ACTION_VIEW_ALL) {

@@ -4,7 +4,7 @@ ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 
 session_start();
-require 'util.php';
+include_once("util.php");
 include_once("mvc/controller/Controller.php");
 
 $db = get_db();

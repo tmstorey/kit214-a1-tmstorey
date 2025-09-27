@@ -1,5 +1,12 @@
 <?php
 class ViewTable {
+  /**
+   * Displays HTML table view of logs.
+   *
+   * @param array $logs Logs array
+   *
+   * @return void
+   */
   public function output($logs) {
     $thead = "<thead>
       <tr>

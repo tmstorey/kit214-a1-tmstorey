@@ -33,7 +33,7 @@
   * [PHP Manual](https://www.php.net/manual/en/index.php)
   * [MySQL documentation](https://dev.mysql.com/doc/refman/8.4/en/)
   * [Every Layout](https://every-layout.dev/)
-  * {CSS Tricks](https://css-tricks.com/bringing-back-parallax-with-scroll-driven-css-animations/)
+  * [CSS Tricks](https://css-tricks.com/bringing-back-parallax-with-scroll-driven-css-animations/)
   * StackOverflow:
     * Todo: examples
 * No Generative AI was used in the making of this assignment.
