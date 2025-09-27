@@ -1,0 +1,28 @@
+<?php
+class ViewTable {
+  public function output($logs) {
+    $thead = "<thead>
+      <tr>
+        <td>ID</td>
+        <td>Timestamp</td>
+        <td>IP address</td>
+        <td>URL</td>
+        <td>Username</td>
+        <td>Access</td>
+      </tr>
+    </thead>";
+    $tbody = "<tbody>\n";
+    foreach ($logs as $n => $log) {
+      $tr = "<tr>";
+      $tr = $tr . "<td>" . $log->id . "</td>";
+      $tr = $tr . "<td>" . $log->timestamp . "</td>";
+      $tr = $tr . "<td>" . $log->ip . "</td>";
+      $tr = $tr . "<td>" . $log->url . "</td>";
+      $tr = $tr . "<td>" . $log->username . "</td>";
+      $tr = $tr . "<td>" . ($log->allowed ? "Allowed</td>" : "Denied</td>");
+      $tbody = $tbody . $tr . "</tr>\n";
+    }
+    echo "<table>". $thead . $tbody . "\n</tbody>\n</table>";
+  }
+}
+?>

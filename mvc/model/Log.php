@@ -9,6 +9,8 @@ class Log implements JsonSerializable {
   public $allowed;
   
   public function __construct() {
+    $this->timestamp = date("c", strtotime($this->timestamp));
+    $this->allowed = $this->allowed == 1;
   }
 
   public function jsonSerialize() {
