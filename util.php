@@ -1,15 +1,37 @@
 <?php
+/**
+ * General utilities.
+ *
+ * @author  TM Storey <tmstorey@utas.edu.au>
+ */
+
+
+// 404 if page is accessed directly
 if (strpos($_SERVER['REQUEST_URI'], 'util.php')) {
   header("HTTP/1.1 404 Not Found");
   include '404.php';
   exit;
 }
 
+/**
+ * Initializes database connection
+ *
+ * @return mysqli
+ */
 function get_db() {
   $db = new mysqli("localhost", getenv("DB_USER"), getenv("DB_PASSWORD"), getenv("DATABASE"));
   return $db;
 }
 
+/**
+ * Logs page request
+ *
+ * @param bool        $allowed  Whether the request was allowed
+ * @param object|null $user     User object
+ * @param mysqli|null $db       Database connection
+ *
+ * @return void
+ */
 function log_request($allowed, $user = null, $db = null) {
   if ($db === null) {
     $db = get_db();
@@ -26,6 +48,13 @@ function log_request($allowed, $user = null, $db = null) {
   $stmt->execute();
 }
 
+/**
+ * Gets logged in user
+ *
+ * @param mysqli|null $db Database connection
+ *
+ * @return object|null
+ */
 function logged_in_user($db = null) {
   if ( isset($_SESSION['user_id']) ) {
     if ($db === null) {
@@ -43,6 +72,15 @@ function logged_in_user($db = null) {
   return null;
 }
 
+/**
+ * Returns 401 error and exits if there is not a logged in user. Logs failed
+ * requests.
+ *
+ * @param object|null $user User object
+ * @param mysqli|null $db   Database connection
+ *
+ * @return void
+ */
 function logged_in_or_401($user, $db = null) {
   if ($db === null) {
     $db = get_db();
@@ -55,11 +93,20 @@ function logged_in_or_401($user, $db = null) {
   }
 }
 
+/**
+ * Returns 403 error and exits if there is not a logged in user or the user
+ * does not have 2FA enabled. Logs failed requests.
+ *
+ * @param object|null $user User object
+ * @param mysqli|null $db   Database connection
+ *
+ * @return void
+ */
 function tfa_or_403($user, $db = null) {
   if ($db === null) {
     $db = get_db();
   }
-  if ( $user == null || $user->tfa === null ) {
+  if ( $user === null || $user->tfa === null ) {
     log_request(false, $user, $db);
     header("HTTP/1.1 403 Forbidden");
     include '403.php';
@@ -67,10 +114,24 @@ function tfa_or_403($user, $db = null) {
   }
 }
 
+/**
+ * Escapes HTML characters in strings and then displays them
+ *
+ * @param string  $unescaped  Unescaped string
+ *
+ * @return string
+ */
 function display($unescaped) {
   echo htmlspecialchars($unescaped);
 }
 
+/**
+ * Displays links in page header depending on whether the user is logged in
+ *
+ * @param object|null $user User object
+ *
+ * @return void
+ */
 function page_header($user = null) {
   if ($user === null) {
     echo '<nav class="cluster page-nav">
@@ -78,8 +139,9 @@ function page_header($user = null) {
         <a href="register.php">Register</a>
       </nav>';
   } else {
+    $username = htmlspecialchars($user->username);
     echo '<nav class="cluster page-nav">
-        <a href="home.php"><strong>' . htmlspecialchars($user->username) . '</strong></a>
+        <a href="home.php"><strong>' . $username . '</strong></a>
         <a href="logout.php">Logout</a>
       </nav>';
   }

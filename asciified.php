@@ -1,4 +1,12 @@
 <?php
+/**
+ * Asciified API proxy page.
+ *
+ * Due to CORS restrictions, we need to proxy the GET requests through PHP.
+ *
+ * @author  TM Storey <tmstorey@utas.edu.au>
+ */
+
 require __DIR__ . '/vendor/autoload.php';
 use GuzzleHttp\Client;
 

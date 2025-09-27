@@ -1,4 +1,10 @@
 <?php
+/**
+ * Private user home page.
+ *
+ * @author  TM Storey <tmstorey@utas.edu.au>
+ */
+
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
@@ -16,17 +22,43 @@ $user = logged_in_user($db);
 logged_in_or_401($user, $db);
 log_request(true, $user, $db);
 
+
+/**
+ * Takes ASCII character A-Z and returns the corresponding Regional Character
+ * Indicator used in flag emoji, such as in 🇦🇺
+ *
+ * @param string  $c  ASCII character between A-Z
+ *
+ * @return string
+ */
 function charToRegionalIndicator($c) {
   $ascii = ord($c);
   $codepoint = $ascii + hexdec("1F1A5");
   return mb_chr($codepoint);
 }
 
+/**
+ * Takes a pair of ASCII characters A-Z and returns the corresponding flag
+ * emoji, such as 🇦🇺
+ *
+ * @param string  $cc  Pair of ASCII characters between A-Z
+ *
+ * @return string
+ */
 function countryCodeToFlag($cc) {
   $cc = str_split($cc);
   return charToRegionalIndicator($cc[0]) . charToRegionalIndicator($cc[1]);
 }
 
+/**
+ * Takes an array of two floats representing latitude and longitude, and
+ * returns a HTML string with those coordinates linked to their location on
+ * OpenStreetMap
+ *
+ * @param array $ll Array of two floats representing latitude and longitude
+ *
+ * @return string
+ */
 function latlong($ll) {
   $lat = htmlspecialchars($ll[0]);
   $long = htmlspecialchars($ll[1]);

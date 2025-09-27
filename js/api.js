@@ -1,3 +1,9 @@
+/**
+ * JavaScript for API page
+ *
+ * @author  TM Storey <tmstorey@utas.edu.au>
+ */
+
 const input = document.querySelector("#input");
 const output = document.querySelector("#output");
 const text_element = document.querySelector("#text");
@@ -6,6 +12,11 @@ const reset_btn = document.querySelector("#reset");
 
 let sentCall = false;
 
+/**
+ * Calls API and fills the response into the #output <pre> element.
+ *
+ * @return void
+ */
 async function callApi() {
   const text = encodeURIComponent(text_element.value);
   const font = encodeURIComponent(font_element.value);
@@ -20,6 +31,11 @@ async function callApi() {
 
 input.addEventListener("submit", callApi);
 
+/**
+ * Resets the #input <textarea> and #output <pre> elements.
+ *
+ * @return void
+ */
 function resetForm() {
   text_element.value = "";
   sentCall = false;
@@ -28,6 +44,12 @@ function resetForm() {
 
 reset_btn.addEventListener("click", resetForm);
 
+/**
+ * Fills the #output <pre> element with the font name rendered in itself. Does
+ * not overwrite the result of any API call, unless the form has been reset.
+ *
+ * @return void
+ */
 function setFont() {
   if (output.innerHTML == "" || sentCall == false) {
     const working = document.querySelector("#working");

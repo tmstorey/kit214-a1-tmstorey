@@ -1,4 +1,14 @@
 <?php
+/**
+ * Asciified fonts.
+ *
+ * ASCII art of each font name in itself. This allows the user to instantly
+ * see what each font looks like without waiting for an API call.
+ *
+ * @author  TM Storey <tmstorey@utas.edu.au>
+ */
+
+// 404 if page is accessed directly
 if (strpos($_SERVER['REQUEST_URI'], 'asciified_fonts.php')) {
   header("HTTP/1.1 404 Not Found");
   include '404.php';

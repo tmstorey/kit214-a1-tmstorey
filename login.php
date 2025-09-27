@@ -1,4 +1,10 @@
 <?php
+/**
+ * Login page.
+ *
+ * @author  TM Storey <tmstorey@utas.edu.au>
+ */
+
 session_start();
 require 'util.php';
 

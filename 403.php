@@ -1,4 +1,10 @@
 <?php
+/**
+ * 403 page.
+ *
+ * @author  TM Storey <tmstorey@utas.edu.au>
+ */
+
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
   require 'util.php';

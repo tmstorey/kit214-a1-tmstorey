@@ -1,4 +1,10 @@
 <?php
+/**
+ * Registration page.
+ *
+ * @author  TM Storey <tmstorey@utas.edu.au>
+ */
+
 session_start();
 
 require 'crypto.php';
@@ -11,7 +17,16 @@ $user = logged_in_user($db);
 log_request(true, $user, $db);
 $select_stmt = $db->prepare("SELECT id FROM users WHERE username = ?");
 
-function get_id_from_username($db, $username) {
+/**
+ * Returns user id corresponding to username. Used to look up already taken
+ * usernames and login when registration is successful.
+ *
+ * @param   string      $username     Username
+ * @global  mysqli_stmt $select_stmt  Prepared statement to SELECT user id
+ *
+ * @return int
+ */
+function get_id_from_username($username) {
   global $select_stmt;
   $select_stmt->bind_param('s', $username);
   $select_stmt->execute();
@@ -31,7 +46,7 @@ if ( $user !== null ) {
       $zxcvbn = new Zxcvbn();
       $strength = $zxcvbn->passwordStrength($_POST['password'], [$_POST['username'], "Assignment", "ONE"]);
       if ($strength['score'] >= 2) {
-        $id = get_id_from_username($db, $_POST['username']);
+        $id = get_id_from_username($_POST['username']);
         if ($id === null) {
           $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
           $movie = encrypt($_POST['movie']);
@@ -39,7 +54,7 @@ if ( $user !== null ) {
           $insert_stmt->bind_param('ssss', $_POST['username'], $password, $movie, $_POST['ip']);
           $insert_stmt->execute();
           usleep(10000);
-          $id = get_id_from_username($db, $_POST['username']);
+          $id = get_id_from_username($_POST['username']);
           $_SESSION['user_id'] = $id;
           header("Location: tfa.php");
         } else {
@@ -79,7 +94,7 @@ if ( $user !== null ) {
           <input id="username" type="text" name="username" placeholder="Username" required>
           <div class="stack close">
             <input id="password" type="password" name="password" placeholder="Password" required>
-            <meter id="password-meter" min="-1" low="2" high="2" max="4" optimum="4" value="-1">Weak</meter>
+            <meter id="password-meter" class="hidden" min="-1" low="2" high="2" max="4" optimum="4" value="-1">Weak</meter>
           </div>
           <input type="text" name="movie" placeholder="Favourite movie" required>
           <input type="text" id="ip" name="ip" placeholder="IP address" required>

@@ -8,24 +8,6 @@
   color: white;
 }
 
-* {
-  box-sizing: border-box;
-  max-inline-size: 60ch;
-}
-
-html,
-body,
-div,
-header,
-nav,
-main,
-section,
-hgroup,
-footer,
-iframe {
-  max-inline-size: none;
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -45,6 +27,24 @@ img {
 
 /* Structural */
 /* Credit: Heydon Pickering & Andy Bell, https://every-layout.dev/ */
+
+* {
+  box-sizing: border-box;
+  max-inline-size: 60ch;
+}
+
+html,
+body,
+div,
+header,
+nav,
+main,
+section,
+hgroup,
+footer,
+iframe {
+  max-inline-size: none;
+}
 
 .stack {
   --space: 1.5rem;

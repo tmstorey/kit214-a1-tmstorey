@@ -1,4 +1,10 @@
 <?php
+/**
+ * Displays ASCII art using the asciified.thelicato.io API.
+ *
+ * @author  TM Storey <tmstorey@utas.edu.au>
+ */
+
 session_start();
 require 'util.php';
 
