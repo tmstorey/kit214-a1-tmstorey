@@ -24,18 +24,34 @@ fill_ip.addEventListener("click", (event) => {
 const username = document.querySelector("#username");
 const password = document.querySelector("#password");
 const password_meter = document.querySelector("#password-meter");
+const password_error = document.querySelector("#password-error");
 
 // Show only if JavaScript enabled
 password_meter.classList.remove('hidden');
 
 // Use zxcvbn to measure password strength and display in meter
-password.addEventListener("change", (event) => {
+password.addEventListener("input", (event) => {
   if (password.value == "") {
     password_meter.value = -1;
+    password_error.innerHTML = "";
+    password_error.parentElement.classList.add('hidden');
     return;
   }
   if (zxcvbn) {
     let result = zxcvbn(password.value, user_inputs=[username.value, "Assignment", "ONE"]);
     password_meter.value = result.score;
+  }
+});
+
+password.addEventListener("change", (event) => {
+  if (zxcvbn) {
+    let result = zxcvbn(password.value, user_inputs=[username.value, "Assignment", "ONE"]);
+    if (password.value != "" && result.score <= 2 && result.feedback.warning){
+      password_error.innerHTML = result.feedback.warning;
+      password_error.parentElement.classList.remove('hidden');
+    } else {
+      password_error.innerHTML = "";
+      password_error.parentElement.classList.add('hidden');
+    }
   }
 });

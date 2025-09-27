@@ -131,11 +131,15 @@ if ( ! empty( $_POST ) ) {
               <label for="fill-ip">Use current IP address</label>
             </div>
           </div>
-          <?php
-            if ($error !== null) {
-              echo '<div class="stack box error"><p>' . $error . '</p></div>';
-            }
-          ?>
+          <div class="stack box error <?php echo $error ? "": "hidden"; ?>">
+            <p id="password-error">
+            <?php
+              if ($error !== null) {
+                display($error);
+              }
+            ?>
+            </p>
+          </div>
           <input type="submit" value="Register" class="button">
         </form>
       </div>

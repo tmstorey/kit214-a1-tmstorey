@@ -323,6 +323,10 @@ meter {
   margin-inline: auto;
 }
 
+#password-error {
+  max-inline-size: 10rem;
+}
+
 /* Table */
 
 table {
