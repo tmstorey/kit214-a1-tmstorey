@@ -89,7 +89,8 @@ function register() {
   usleep(10000);
   $id = get_id_from_username($_POST['username']);
   $_SESSION['user_id'] = $id;
-  header("Location: tfa.php");
+  $_SESSION['registration'] = true;
+  header("Location: tfa_setup.php");
 }
 
 if ( ! empty( $_POST ) ) {

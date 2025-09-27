@@ -22,8 +22,13 @@ if ( ! empty( $_POST ) ) {
       $user = $result->fetch_object();
       
       if ( $user && password_verify( $_POST['password'], $user->password ) ) {
-        $_SESSION['user_id'] = $user->id;
-        header("Location: home.php");
+        if ( $user->tfa !==null) {
+          $_SESSION['unauthenticated_id'] = $user->id;
+          header("Location: tfa.php");
+        } else {
+          $_SESSION['user_id'] = $user->id;
+          header("Location: home.php");
+        }
       } else {
         $error = true;
       }

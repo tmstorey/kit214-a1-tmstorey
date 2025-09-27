@@ -23,6 +23,9 @@ $user = logged_in_user($db);
 logged_in_or_401($user, $db);
 log_request(true, $user, $db);
 
+// Just in case
+unset($_SESSION['registration']);
+
 
 /**
  * Takes ASCII character A-Z and returns the corresponding Regional Character
@@ -120,7 +123,7 @@ function location($ip) {
             <div class="cluster">
               <?php if ($user->tfa === null) { echo '
               <span class="box small">
-                <a href="tfa.php" class="no-underline">Setup 2FA</a>
+                <a href="tfa_setup.php" class="no-underline">Setup 2FA</a>
               </span>';
               } else { echo '
               <span class="box small">

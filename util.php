@@ -75,6 +75,30 @@ function logged_in_user($db = null) {
 }
 
 /**
+ * Gets user that has not yet authenticated with 2FA
+ *
+ * @param   mysqli|null $db       Database connection
+ * @global  array       $_SESSION PHP session storage
+ *
+ * @return object|null
+ */
+function get_unauthenticated_user($db = null) {
+  if ( isset($_SESSION['unauthenticated_id']) ) {
+    if ($db === null) {
+      $db = get_db();
+    }
+    $stmt = $db->prepare("SELECT * FROM users WHERE id = ?");
+    $stmt->bind_param('s', $_SESSION['unauthenticated_id']);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    if ($result) {
+      $user = $result->fetch_object();
+      return $user;
+    }
+  }
+}
+
+/**
  * Returns 401 error and exits if there is not a logged in user. Logs failed
  * requests.
  *

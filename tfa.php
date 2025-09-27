@@ -1,6 +1,6 @@
 <?php
 /**
- * 2FA setup page.
+ * 2FA login page.
  *
  * @author  TM Storey <tmstorey@utas.edu.au>
  */
@@ -16,40 +16,30 @@ require __DIR__ . '/vendor/autoload.php';
 
 $error = null;
 $db = get_db();
-$user = logged_in_user($db);
-logged_in_or_401($user, $db);
+$user = get_unauthenticated_user($db);
 log_request(true, $user, $db);
-if( $user->tfa != null ) {
-  //header("Location: home.php");
-}
 
 $tfa = new RobThree\Auth\TwoFactorAuth(
   $issuer = "AssignmentONE",
   $digits = 6,
   $period = 30,
-  $algorithm = "sha256",
-  $qrcodeprovider = new RobThree\Auth\Providers\Qr\BaconQrCodeProvider(
-    $borderWidth = 4,
-    $backgroundColour = '#ffffff',
-    $foregroundColour = '#000000',
-    $format = 'svg'
-  )
+  $algorithm = "sha256"
 );
 
-if ( ! empty( $_POST ) && isset( $_POST['secret'] ) && isset( $_POST['tfa'] ) ) {
+if ( ! empty( $_POST ) && isset( $_POST['tfa'] ) ) {
   $timeslice = 0;
-  $secret = $_POST['secret'];
+  $secret = decrypt($user->tfa);
   $result = $tfa->verifyCode($secret, $_POST['tfa'], $discrepancy = 1, $time = null, $timeslice);
-  if ($result == true) {
-    $insert_stmt = $db->prepare("UPDATE users SET tfa = ?, timeslice = ? WHERE id = ?");
-    $insert_stmt->bind_param('sii', encrypt($secret), $timeslice, $user->id);
+  if ($result == true && $timeslice >= $user->timeslice) {
+    $_SESSION['user_id'] = $user->id;
+    unset($_SESSION['unauthenticated_id']);
+    $insert_stmt = $db->prepare("UPDATE users SET timeslice = ? WHERE id = ?");
+    $insert_stmt->bind_param('ii', $timeslice, $user->id);
     $insert_stmt->execute();
-    header("Location: recovery.php");
+    header("Location: home.php");
   } else {
     $error = "Incorrect code.";
   }
-} else {
-  $secret = $tfa->createSecret();
 }
 ?>
 <!DOCTYPE html>
@@ -70,7 +60,7 @@ if ( ! empty( $_POST ) && isset( $_POST['secret'] ) && isset( $_POST['tfa'] ) ) 
       <div class="hero form-container">
         <header class="cluster page-header">
           <a href="index.php"><img src="assets/logo.svg" class="logo-header" height="60"></a>
-          <?php page_header($user); ?>
+          <?php page_header(null); ?>
         </header>
         <form action="" method="post" class="stack box">
           <?php
@@ -78,15 +68,9 @@ if ( ! empty( $_POST ) && isset( $_POST['secret'] ) && isset( $_POST['tfa'] ) ) 
               echo '<div class="stack box error"><p>' . $error . '</p></div>';
             }
           ?>
-          <h1>Enable 2FA</h1>
-          <p>Scan the QR code and enter the 6-digit code in the box below.</p>
-          <img src="<?php echo $tfa->getQRCodeImageAsDataUri($user->username, $secret); ?>" class="qr">
-          <input type="hidden" name="secret" value="<?php echo $secret ?>" required>
-          <input type="text" name="tfa" maxlength="6" placeholder="・・・・・・" class="qr" required>
-          <div class="cluster space-between">
-            <a class="button" href="home.php">Skip</a>
-            <input type="submit" value="Enable" class="button">
-          </div>
+          <h1>Enter 2FA code</h1>
+          <input type="text" name="tfa" maxlength="6" placeholder="・・・・・・" class="tfa" required>
+          <input type="submit" value="Verify" class="button">
         </form>
       </div>
     </div>
