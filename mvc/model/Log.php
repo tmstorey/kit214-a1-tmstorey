@@ -1,0 +1,27 @@
+<?php
+
+class Log implements JsonSerializable {
+  public $id;
+  public $timestamp;
+  public $ip;
+  public $url;
+  public $username;
+  public $allowed;
+  
+  public function __construct() {
+  }
+
+  public function jsonSerialize() {
+    $array = [
+      "id"        => $this->id,
+      "timestamp" => $this->timestamp,
+      "ip"        => $this->ip,
+      "url"       => $this->url,
+      "username"  => $this->username,
+      "allowed"   => $this->allowed,
+    ];
+    return $array;
+  }
+}
+
+?>
