@@ -102,6 +102,20 @@ $ip_location = htmlspecialchars($city) . ', <span class="flag">' . countryCodeTo
         </header>
         <div class="stack home">
           <div class="stack box">
+            <div class="cluster">
+              <?php if ($user->tfa === null) { echo '
+              <span class="box small">
+                <a href="tfa.php" class="no-underline">Setup 2FA</a>
+              </span>';
+              } else { echo '
+              <span class="box small">
+                <a href="api.php" class="no-underline">API</a>
+              </span>';
+              }?>
+              <span class="box small">
+                <a href="logs.php" class="no-underline">Logs</a>
+              </span>
+            </div>
             <h1>Home</h1>
             <p>Favourite movie: <?php display(decrypt($user->movie)); ?></p>
             <p>IP address location: <?php echo $ip_location; ?></p>

@@ -37,6 +37,7 @@ log_request(true, $user, $db);
         </header>
         <div class="stack home">
           <div class="box stack cover">
+            <p><a href="home.php">Home</a> &gt; API page</p>
             <div class="center">
               <h1>API page</h1>
               <p>Make ASCII art with <a href="https://asciified.thelicato.io/">asciified.thelicato.io</a></p>
