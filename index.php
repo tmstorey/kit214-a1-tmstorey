@@ -110,7 +110,7 @@ log_request(true, $user, $db);
               <img src="assets/woman-laptop.jpg">
             </div>
             <div>
-              <h3>Register</h3>
+              <h3>Registration</h3>
               <p>Text</p>
             </div>
           </div>
@@ -137,7 +137,7 @@ log_request(true, $user, $db);
               <img src="assets/woman-laptop.jpg">
             </div>
             <div>
-              <h3>Private Home Page</h3>
+              <h3>Secure Home Page</h3>
               <p>Text</p>
             </div>
           </div>
@@ -173,7 +173,37 @@ log_request(true, $user, $db);
           <h2>Site Features</h2>
         </div>
         <div class="center">
-          <p>Todo</p>
+          <ul>
+            <li>Password hashing — with salt</li>
+            <li>Password strength meter</li>
+            <li>Data encryption</li>
+            <li>QR codes</li>
+            <li>Two factor authentication</li>
+            <li>Recovery codes</li>
+            <li>Data decryption</li>
+            <li>IP address geolocation</li>
+            <li>Access logs</li>
+            <li>MVC</li>
+            <li>Tables</li>
+            <li>Lists</li>
+            <li>JSON</li>
+            <li>HTML</li>
+            <li>Prepared SQL statements</li>
+            <li>Environment variables</li>
+            <li>PHP</li>
+            <li>Libraries</li>
+            <li>HTTP requests</li>
+            <li>HTTPS</li>
+            <li>JavaScript</li>
+            <li>Error messages</li>
+            <li>Documentation</li>
+            <li>CSS</li>
+            <li>ASCII art</li>
+            <li>Unicode arithmetic</li>
+            <li>Parallax</li>
+            <li>Emoji</li>
+            <li>And much more...</li>
+          </ul>
         </div>
       </section>
       <section class="parallax background3">

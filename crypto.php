@@ -2,6 +2,8 @@
 /**
  * Easy cryptography functions.
  *
+ * Uses Sodium because OpenSSL and RSA make me uncomfortable.
+ *
  * @author  TM Storey <tmstorey@utas.edu.au>
  */
 

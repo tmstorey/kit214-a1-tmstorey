@@ -6,27 +6,33 @@
 
 * Login
 * Logout
-* Password hashing — with salt!
+* Registration
+* Password hashing — with salt
 * Password strength meter
-* Two factor authentication
-* QR codes
 * Data encryption
+* QR codes
+* Two factor authentication
 * Recovery codes
-* JavaScript
-* Prepared SQL statements
-* Libraries
-* Environment variables
-* Error messages
-* Documentation
-* HTTP requests
-* Logs
+* Data decryption
+* IP address geolocation
+* Access logs
 * MVC
 * Tables
 * Lists
 * JSON
-* IP address geolocation
-* Unicode arithmetic
+* HTML
+* Prepared SQL statements
+* Environment variables
+* PHP
+* Libraries
+* HTTP requests
+* HTTPS
+* JavaScript
+* Error messages
+* Documentation
+* CSS
 * ASCII art
+* Unicode arithmetic
 * Parallax
 * Emoji
 * And much more...
@@ -51,7 +57,11 @@
   * [bacon/bacon-qr-code](https://github.com/Bacon/BaconQrCode): Used for QR codes.
   * [guzzlehttp/guzzle](https://github.com/guzzle/guzzle): Used for API calls.
   * [bjeavons/zxcvbn-php](https://github.com/bjeavons/zxcvbn-php): Used for password strength checking (server-side).
+  * [alcohol/iso3166](https://github.com/alcohol/iso3166): Used for displaying country names.
   * Installed using [Composer](https://getcomposer.org)
+* APIs
+  * [ip-to-location](https://rapidapi.com/sk-global-sk-global-default/api/ip-to-location1)
+  * [asciified](https://asciified.thelicato.io)
 * Reference material:
   * Course lectures and tutorials
   * Basically all of [MDN](https://developer.mozilla.org)
