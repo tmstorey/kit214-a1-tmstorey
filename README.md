@@ -76,6 +76,8 @@
   * [assets/github.svg](https://github.com/edent/SuperTinyIcons)
   * assets/logo.svg created in [Inkscape](https://inkscape.org/)
   * All other images created in [GIMP](https://www.gimp.org/)
+* Video:
+  * [Sound track](https://pixabay.com/music/upbeat-soft-background-music-368633/)
 * Libraries:
   * [robthree/twofactorauth](https://github.com/RobThree/TwoFactorAuth): Used for 2FA.
   * [bacon/bacon-qr-code](https://github.com/Bacon/BaconQrCode): Used for QR codes.
@@ -86,7 +88,7 @@
 * Scripts:
   * [js/external/scroll-timeline.js](https://github.com/flackr/scroll-timeline): Used for parallax scrolling on index page.
   * [js/external/zxcvbn.js](https://github.com/dropbox/zxcvbn): Used for password strength checking (client-side).
-* APIs
+* APIs:
   * [ip-to-location](https://rapidapi.com/sk-global-sk-global-default/api/ip-to-location1)
   * [asciified](https://asciified.thelicato.io)
 * Reference material:
