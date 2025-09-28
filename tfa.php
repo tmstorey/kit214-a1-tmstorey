@@ -17,6 +17,9 @@ require __DIR__ . '/vendor/autoload.php';
 $error = null;
 $db = get_db();
 $user = get_unauthenticated_user($db);
+if( $user == null ) {
+  header("Location: login.php");
+}
 log_request(true, $user, $db);
 
 $tfa = new RobThree\Auth\TwoFactorAuth(
@@ -65,16 +68,13 @@ if ( ! empty( $_POST ) && isset( $_POST['tfa'] ) ) {
         <form action="" method="post" class="stack box">
           <?php
             if ($error !== null) {
-              echo '<div class="stack box error"><p>'
-              . $error
-              . '</p><p>'
-              . '<a href="recover.php">Use recovery code</a>'
-              . '</p></div>';
+              echo '<div class="stack box error"><p>' . $error . '</p></div>';
             }
           ?>
           <h1>Enter 2FA code</h1>
           <input type="text" name="tfa" maxlength="6" placeholder="・・・・・・" class="tfa" required>
           <input type="submit" value="Verify" class="button">
+          <p class="center"><a href="recover.php" class="no-underline">Use recovery code</a></p>
         </form>
       </div>
     </div>
