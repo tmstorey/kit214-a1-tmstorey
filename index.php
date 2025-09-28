@@ -333,6 +333,7 @@ ____ ____ ____ _ _    ____ ____ ___
               </ul>
             </div>
           </div>
+          <p class="center"><strong>No Generative AI was used in the making of this assignment.</strong></p>
         </div>
       </section>
       <footer class="center">
