@@ -48,11 +48,9 @@
   * [assets/development.jpg](https://pixabay.com/photos/kid-notebook-computer-learns-1520705/)
   * [assets/group.jpg](https://pixabay.com/photos/students-computers-laptops-smiling-1807505/)
   * [assets/woman-laptop.jpg](https://pixabay.com/illustrations/woman-laptop-happy-computer-8703991/)
+  * [assets/github.svg](https://github.com/edent/SuperTinyIcons)
   * assets/logo.svg created in [Inkscape](https://inkscape.org/)
-  * favicon.ico created from logo.svg
-* Scripts:
-  * [/js/external/scroll-timeline.js](github.com/flackr/scroll-timeline): Used for parallax scrolling on index page.
-  * [/js/external/zxcvbn.js](https://github.com/dropbox/zxcvbn): Used for password strength checking (client-side).
+  * All other images created in [GIMP](https://www.gimp.org/)
 * Libraries:
   * [robthree/twofactorauth](https://github.com/RobThree/TwoFactorAuth): Used for 2FA.
   * [bacon/bacon-qr-code](https://github.com/Bacon/BaconQrCode): Used for QR codes.
@@ -60,6 +58,9 @@
   * [bjeavons/zxcvbn-php](https://github.com/bjeavons/zxcvbn-php): Used for password strength checking (server-side).
   * [alcohol/iso3166](https://github.com/alcohol/iso3166): Used for displaying country names.
   * Installed using [Composer](https://getcomposer.org)
+* Scripts:
+  * [js/external/scroll-timeline.js](https://github.com/flackr/scroll-timeline): Used for parallax scrolling on index page.
+  * [js/external/zxcvbn.js](https://github.com/dropbox/zxcvbn): Used for password strength checking (client-side).
 * APIs
   * [ip-to-location](https://rapidapi.com/sk-global-sk-global-default/api/ip-to-location1)
   * [asciified](https://asciified.thelicato.io)
@@ -70,6 +71,5 @@
   * [MySQL documentation](https://dev.mysql.com/doc/refman/8.4/en/)
   * [Every Layout](https://every-layout.dev/)
   * [CSS Tricks](https://css-tricks.com/bringing-back-parallax-with-scroll-driven-css-animations/)
-  * StackOverflow:
-    * Todo: examples
+  * [Stack Overflow](https://stackoverflow.com/)
 * No Generative AI was used in the making of this assignment.

@@ -231,12 +231,117 @@ ____ ____ ____ _ _    ____ ____ ___
       </section>
       <section class="whitespace fullscreen gradient1">
         <div class="center">
-          <h2>Another section</h2>
+          <h2>References</h2>
         </div>
-        <div class="center">
-          <p>Todo</p>
+        <div class="features box">
+          <div class="switcher">
+            <div>
+              <ul class="stack undotted-list">
+                <li><strong>Images:</strong></li>
+                <li>
+                  <ul class="stack ticked-list">
+                    <li>
+                      <a href="https://pixabay.com/photos/kid-notebook-computer-learns-1520705/">assets/development.jpg</a>
+                    </li>
+                    <li>
+                      <a href="https://pixabay.com/photos/students-computers-laptops-smiling-1807505/">assets/group.jpg</a>
+                    </li>
+                    <li>
+                      <a href="https://pixabay.com/illustrations/woman-laptop-happy-computer-8703991/">assets/woman-laptop.jpg</a>
+                    </li>
+                    <li>
+                      <a href="https://github.com/edent/SuperTinyIcons">assets/github.svg</a>
+                    </li>
+                    <li>
+                      assets/logo.svg created in <a href="https://inkscape.org/">Inkscape</a>
+                    </li>
+                    <li>
+                      All other images created in <a href="https://www.gimp.org/">GIMP</a>
+                    </li>
+                  </ul>
+                </li>
+                <li><strong>Libraries:</strong></li>
+                <li>
+                  <ul class="stack ticked-list">
+                    <li>
+                      <a href="https://github.com/RobThree/TwoFactorAuth">robthree/twofactorauth</a>: Used for 2FA.
+                    </li>
+                    <li>
+                      <a href="https://github.com/Bacon/BaconQrCode">bacon/bacon-qr-code</a>: Used for QR codes.
+                    </li>
+                    <li>
+                      <a href="https://github.com/guzzle/guzzle">guzzlehttp/guzzle</a>: Used for API calls.
+                    </li>
+                    <li>
+                      <a href="https://github.com/bjeavons/zxcvbn-php">bjeavons/zxcvbn-php</a>: Used for password strength checking (server-side).
+                    </li>
+                    <li>
+                      <a href="https://github.com/alcohol/iso3166">alcohol/iso3166</a>: Used for displaying country names.
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <ul class="stack undotted-list">
+                <li><strong>Scripts:</strong></li>
+                <li>
+                  <ul class="stack ticked-list">
+                    <li>
+                      <a href="https://github.com/flackr/scroll-timeline">js/external/scroll-timeline.js</a>: Used for parallax scrolling on index page.
+                    </li>
+                    <li>
+                      <a href="https://github.com/dropbox/zxcvbn">js/external/zxcvbn.js</a>: Used for password strength checking (client-side).
+                    </li>
+                  </ul>
+                </li>
+                <li><strong>APIs:</strong></li>
+                <li>
+                  <ul class="stack ticked-list">
+                    <li>
+                      <a href="https://rapidapi.com/sk-global-sk-global-default/api/ip-to-location1">ip-to-location</a>
+                    </li>
+                    <li>
+                      <a href="https://asciified.thelicato.io">asciified</a>
+                    </li>
+                  </ul>
+                </li>
+                <li><strong>Reference material:</strong></li>
+                <li>
+                  <ul class="stack ticked-list">
+                    <li>Course lectures and tutorials</li>
+                    <li>
+                      <a href="https://developer.mozilla.org">MDN</a>
+                    </li>
+                    <li>
+                      <a href="https://www.php.net/manual/en/index.php">PHP Manual</a>
+                    </li>
+                    <li>
+                      <a href="https://dev.mysql.com/doc/refman/8.4/en/">MySQL documentation</a>
+                    </li>
+                    <li>
+                      <a href="https://every-layout.dev/">Every Layout</a>
+                    </li>
+                    <li>
+                      <a href="https://css-tricks.com/bringing-back-parallax-with-scroll-driven-css-animations/">CSS Tricks</a>
+                    </li>
+                    <li>
+                      <a href="https://stackoverflow.com/">Stack Overflow</a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
+      <footer class="center">
+        <p>
+          <a href="https://github.com/UTAS-ICT-Lindsay/kit214-a1-tmstorey" class="no-underline">
+            <img src="assets/github.svg" class="icon-circle" height="1.1rem"> Github
+          </a>
+        </p>
+      </footer>
     </div>
     <script src="js/tabs.js"></script>
   </body>
