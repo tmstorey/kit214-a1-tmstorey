@@ -1,7 +1,9 @@
 <?php
-ini_set('display_errors', '1');
-ini_set('display_startup_errors', '1');
-error_reporting(E_ALL);
+/**
+ * Logs page.
+ *
+ * @author  TM Storey <tmstorey@utas.edu.au>
+ */
 
 session_start();
 include_once("util.php");
