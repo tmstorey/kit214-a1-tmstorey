@@ -247,6 +247,10 @@ pre {
   display: none;
 }
 
+.invisible {
+  color: transparent;
+}
+
 /* Page */
 
 .main {
@@ -288,11 +292,6 @@ pre {
 .page-nav > a {
   text-decoration: none;
 }
-
-/*
-.logo-header {
-}
-*/
 
 /* Form */
 

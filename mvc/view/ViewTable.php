@@ -8,16 +8,16 @@ class ViewTable {
    * @return void
    */
   public function output($logs) {
-    $thead = "<thead>
+    $thead = '<thead>
       <tr>
         <td>ID</td>
         <td>Timestamp</td>
         <td>IP address</td>
-        <td>URL</td>
+        <td>URL<span class="invisible">.php&format=table&ip=222.222.222.222</span></td>
         <td>Username</td>
         <td>Access</td>
       </tr>
-    </thead>";
+    </thead>';
     $tbody = "<tbody>\n";
     foreach ($logs as $n => $log) {
       $tr = "<tr>";

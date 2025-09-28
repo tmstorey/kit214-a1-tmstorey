@@ -25,6 +25,9 @@ async function callApi() {
   const response = await fetch(url);
   if (response.ok) {
     const result = await response.text();
+    if (result == "") {
+      result = "No ASCII characters found.";
+    }
     output.innerHTML = result;
   }
 }
