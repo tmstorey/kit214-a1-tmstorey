@@ -40,7 +40,28 @@
 
 ## Configuration
 
-* Todo: add Apache configuration
+* Apache site configuration:
+  * SSLCertificateFile      /etc/ssl/certs/apache-selfsigned.crt
+  * SSLCertificateKeyFile /etc/ssl/private/apache-selfsigned.key
+  * SetEnv DB_USER assignment1
+  * SetEnv DB_PASSWORD **\[REDACTED\]**
+  * SetEnv DATABASE assignment1
+  * SetEnv SODIUM_KEY **\[REDACTED\]**
+  * SetEnv RAPIDAPI_KEY **\[REDACTED\]**
+  * 
+```
+<Directory "/var/www/html">
+  ErrorDocument 404 /404.php
+</Directory>
+```
+* ports.conf:
+  * Listen 3389
+  *
+```
+<IfModule ssl_module>
+#       Listen 443
+</IfModule>
+```
 
 ## References
 
