@@ -66,7 +66,7 @@ function display_codes($codes) {
     echo $lis . "\n</ul>";
 }
 
-if( !isset($_SESSION['registration']) || $_SESSION['registration'] == false ) {
+if( !isset($_SESSION['registration'])) {
   header("Location: home.php");
 } else {
   $codes = generate_codes();
@@ -112,12 +112,12 @@ if( !isset($_SESSION['registration']) || $_SESSION['registration'] == false ) {
             <p>
               <a href="home.php" class="button">
                 <?php 
-                  if (isset($_SESSION['registration']) && $_SESSION['registration'] == true) {
+                  if ($_SESSION['registration'] == true) {
                     echo "Finish setup";
-                    unset($_SESSION['registration']);
                   } else {
                     echo "Return Home";
                   }
+                  unset($_SESSION['registration']);
                 ?>
               </a>
             </p>

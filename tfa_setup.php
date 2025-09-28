@@ -44,6 +44,9 @@ if ( ! empty( $_POST ) && isset( $_POST['secret'] ) && isset( $_POST['tfa'] ) ) 
     $insert_stmt = $db->prepare("UPDATE users SET tfa = ?, timeslice = ? WHERE id = ?");
     $insert_stmt->bind_param('sii', encrypt($secret), $timeslice, $user->id);
     $insert_stmt->execute();
+    if( !isset($_SESSION['registration'])) {
+      $_SESSION['registration'] = false;
+    }
     header("Location: recovery_codes.php");
   } else {
     $error = "Incorrect code.";

@@ -582,6 +582,7 @@ tbody tr:nth-child(odd) {
 
 .vine img {
   border-radius: 1rem;
+  filter: grayscale(20%) brightness(0.9);
 }
 
 /* Parallax */
