@@ -111,7 +111,11 @@ log_request(true, $user, $db);
             </div>
             <div>
               <h3>Registration</h3>
-              <p>Text</p>
+              <p>Featuring:</p>
+              <ul class="ticked-list stack">
+                <li>Password strength meter</li>
+                <li>IP address autofill</li>
+              </ul>
             </div>
           </div>
           <div class="switcher">
@@ -120,7 +124,7 @@ log_request(true, $user, $db);
             </div>
             <div>
               <h3>Login</h3>
-              <p>Text</p>
+              <p>Securely login with username and password</p>
             </div>
           </div>
           <div class="switcher">
@@ -129,7 +133,7 @@ log_request(true, $user, $db);
             </div>
             <div>
               <h3>2 Factor Authentication</h3>
-              <p>Text</p>
+              <p>Like regular login, but you also have to open your phone and remember a 6 digit number</p>
             </div>
           </div>
           <div class="switcher">
@@ -138,7 +142,7 @@ log_request(true, $user, $db);
             </div>
             <div>
               <h3>Secure Home Page</h3>
-              <p>Text</p>
+              <p>Location, flag emoji, movie titles and more</p>
             </div>
           </div>
           <div class="switcher">
@@ -147,7 +151,10 @@ log_request(true, $user, $db);
             </div>
             <div>
               <h3>API Page</h3>
-              <p>Text</p>
+              <pre>
+____ ____ ____ _ _    ____ ____ ___ 
+|__| [__  |    | |    |__| |__/  |  
+|  | ___] |___ | |    |  | |  \  |  </pre>
             </div>
           </div>
           <div class="switcher">
@@ -156,7 +163,7 @@ log_request(true, $user, $db);
             </div>
             <div>
               <h3>Logs Page</h3>
-              <p>Text</p>
+              <p>Snoop on our users</p>
             </div>
           </div>
         </div>

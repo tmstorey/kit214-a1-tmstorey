@@ -75,6 +75,7 @@ log_request(true, $user, $db);
                     <option value="Crazy">Crazy</option>
                     <option value="Cursive">Cursive</option>
                     <option value="Cyberlarge">Cyberlarge</option>
+                    <option value="Cybermedium">Cybermedium</option>
                     <option value="Cybersmall">Cybersmall</option>
                     <option value="Cygnet">Cygnet</option>
                     <option value="DOS Rebel">DOS Rebel</option>

@@ -17,10 +17,6 @@ $user = logged_in_user($db);
 logged_in_or_401($user, $db);
 log_request(true, $user, $db);
 
-if( !isset($_SESSION['registration']) || $_SESSION['registration'] == false ) {
-  //header("Location: home.php");
-}
-
 /**
  * Generates 2FA recovery codes
  *
@@ -63,16 +59,20 @@ function save_codes($db, $user, $codes) {
  * @return  void
  */
 function display_codes($codes) {
-    $lis = "<ul>\n";
+    $lis = '<ul class="undotted-list">';
     foreach ($codes as $n => $code) {
       $lis = $lis . "<li>" . $code . "</li>\n";
     }
     echo $lis . "\n</ul>";
 }
 
-$codes = generate_codes();
-save_codes($db, $user, $codes);
-$codes_2 = array_splice($codes, 5);
+if( !isset($_SESSION['registration']) || $_SESSION['registration'] == false ) {
+  header("Location: home.php");
+} else {
+  $codes = generate_codes();
+  save_codes($db, $user, $codes);
+  $codes_2 = array_splice($codes, 5);
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
