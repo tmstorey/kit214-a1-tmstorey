@@ -107,7 +107,7 @@ log_request(true, $user, $db);
         <div class="stack center vine">
           <div class="switcher">
             <div>
-              <img src="assets/woman-laptop.jpg">
+              <img src="assets/register.png">
             </div>
             <div>
               <h3>Registration</h3>
@@ -120,7 +120,7 @@ log_request(true, $user, $db);
           </div>
           <div class="switcher">
             <div>
-              <img src="assets/group.jpg">
+              <img src="assets/login.png">
             </div>
             <div>
               <h3>Login</h3>
@@ -129,7 +129,7 @@ log_request(true, $user, $db);
           </div>
           <div class="switcher">
             <div>
-              <img src="assets/development.jpg">
+              <img src="assets/2fa.png">
             </div>
             <div>
               <h3>2 Factor Authentication</h3>
@@ -138,7 +138,7 @@ log_request(true, $user, $db);
           </div>
           <div class="switcher">
             <div>
-              <img src="assets/woman-laptop.jpg">
+              <img src="assets/home.png">
             </div>
             <div>
               <h3>Secure Home Page</h3>
@@ -147,7 +147,7 @@ log_request(true, $user, $db);
           </div>
           <div class="switcher">
             <div>
-              <img src="assets/group.jpg">
+              <img src="assets/api.png">
             </div>
             <div>
               <h3>API Page</h3>
@@ -159,7 +159,7 @@ ____ ____ ____ _ _    ____ ____ ___
           </div>
           <div class="switcher">
             <div>
-              <img src="assets/development.jpg">
+              <img src="assets/logs.png">
             </div>
             <div>
               <h3>Logs Page</h3>
