@@ -12,7 +12,7 @@
 * Data encryption
 * QR codes
 * Two factor authentication
-* Recovery codes
+* Single-use recovery codes
 * Data decryption
 * IP address geolocation
 * Access logs
@@ -33,6 +33,7 @@
 * CSS
 * ASCII art
 * Unicode arithmetic
+* Images
 * Parallax
 * Emoji
 * And much more...
