@@ -60,6 +60,12 @@
 #       Listen 443
 </IfModule>
 ```
+* php.ini:
+  * `session.use_strict_mode = 1`
+  * `session.cookie_secure = 1`
+  * `session.cookie_httponly = 1`
+  * `session.cookie_samesite = "Strict"`
+  * `session.sid_length = 32`
 
 ## References
 
