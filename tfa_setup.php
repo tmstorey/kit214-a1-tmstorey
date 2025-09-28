@@ -85,7 +85,7 @@ if ( ! empty( $_POST ) && isset( $_POST['secret'] ) && isset( $_POST['tfa'] ) ) 
           <p>Scan the QR code and enter the 6-digit code in the box below.</p>
           <img src="<?php echo $tfa->getQRCodeImageAsDataUri($user->username, $secret); ?>" class="qr">
           <input type="hidden" name="secret" value="<?php echo $secret ?>" required>
-          <input type="text" name="tfa" maxlength="6" placeholder="・・・・・・" class="tfa" required>
+          <input type="text" name="tfa" maxlength="6" placeholder="・・・・・・" class="tfa" autocomplete="off" required>
           <div class="cluster space-between">
             <a class="button" href="home.php">
               <?php 

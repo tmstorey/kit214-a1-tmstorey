@@ -72,7 +72,7 @@ if ( ! empty( $_POST ) && isset( $_POST['tfa'] ) ) {
             }
           ?>
           <h1>Enter 2FA code</h1>
-          <input type="text" name="tfa" maxlength="6" placeholder="・・・・・・" class="tfa" required>
+          <input type="text" name="tfa" maxlength="6" placeholder="・・・・・・" class="tfa" autocomplete="off" required>
           <input type="submit" value="Verify" class="button">
           <p class="center"><a href="recover.php" class="no-underline">Use recovery code</a></p>
         </form>

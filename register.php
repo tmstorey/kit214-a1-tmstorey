@@ -124,11 +124,11 @@ if ( ! empty( $_POST ) ) {
             <input id="password" type="password" name="password" placeholder="Password" required>
             <meter id="password-meter" class="hidden" min="-1" low="2" high="2" max="4" optimum="4" value="-1">Weak</meter>
           </div>
-          <input type="text" name="movie" placeholder="Favourite movie" required>
+          <input type="text" name="movie" placeholder="Favourite movie" autocomplete="off" required>
           <div class="stack close">
             <input type="text" id="ip" name="ip" placeholder="IP address" required>
             <div class="cluster checkbox-div hidden">
-              <input type="checkbox" id="fill-ip" name="fill-ip" value="<?php echo $_SERVER['REMOTE_ADDR'] ?>"/>
+              <input type="checkbox" id="fill-ip" name="fill-ip" autocomplete="off" value="<?php echo $_SERVER['REMOTE_ADDR'] ?>"/>
               <label for="fill-ip">Use current IP address</label>
             </div>
           </div>
